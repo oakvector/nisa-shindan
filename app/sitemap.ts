@@ -5,6 +5,7 @@ import { origin } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/cards",
     "/compare/nisa",
     "/compare/stocks",
     "/compare/fx",

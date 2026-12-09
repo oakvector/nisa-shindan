@@ -264,7 +264,7 @@ export default function CreditCardTsumitatePage() {
 
 <RelatedArticles heading="クレカ積立重視ならあわせて読みたい記事" articles={relatedArticles} />
 
-      <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+      <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link><p><Link href="/cards">これから作るカードの年会費と積立条件を比べる →</Link></p></section>
     </main>
   );
 }
