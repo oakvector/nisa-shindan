@@ -1,6 +1,6 @@
 # かぶポッケ
 
-NISAのカード積立、国内株の買付代金、FXの為替差損益を比較するNext.jsサイトです。公開先は https://nisa-shindan.vercel.app です。
+NISAのカード積立、国内株の買付代金、FXの為替差損益を比較するNext.jsサイトです。公開先は https://kabupokke.vercel.app です。
 
 ## 開発と検証
 

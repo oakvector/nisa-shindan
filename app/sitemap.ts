@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://nisa-shindan.vercel.app";
+import { origin } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 
   return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
+    url: `${origin}${route}`,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route === "/shindan" || route === "/articles" ? 0.9 : 0.7,
   }));
