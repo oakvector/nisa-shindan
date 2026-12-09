@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -347,7 +348,7 @@ export default async function ContinueStyleResultPage({
                 <span className="whitespace-nowrap">{styleInfo.title}</span>
                 です
               </h1>
-
+              <GuideBubble question="無理なく続けるために、最初に決めることは？">忙しい月でも続けられそうな金額や確認の頻度を考えて、その条件を満たす口座を見てみよう。</GuideBubble>
               <p className="text-base leading-8 text-slate-600 sm:text-lg">
                 {styleInfo.description}
               </p>

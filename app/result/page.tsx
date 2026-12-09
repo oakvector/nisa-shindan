@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -348,7 +349,7 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
                 <span className="whitespace-nowrap">{styleInfo.title}</span>
                 です
               </h1>
-
+              <GuideBubble question="結果が出たよ。次はどうする？">自分が大事にしたい条件をひとつ選んで、候補の口座で確かめよう。積立なら手持ちのカードが使えるかが出発点だよ。</GuideBubble>
               <p className="text-base leading-8 text-slate-600 sm:text-lg">
                 {styleInfo.description}
               </p>

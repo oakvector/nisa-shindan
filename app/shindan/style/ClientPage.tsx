@@ -1,5 +1,6 @@
 "use client";
 
+import GuideBubble from "@/components/GuideBubble";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -44,13 +45,7 @@ export default function StyleShindanPage() {
               <br />
               <span className="whitespace-nowrap">資産形成スタイル診断</span>
             </h1>
-
-            <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-              5つの質問から、あなたがどんな考え方で口座を選ぶと納得しやすいかを整理します。
-              「始めやすさ」「お得さ」「バランス」「将来の広がり」などの感覚から、
-              相性の良い候補を見つけやすくする診断です。
-            </p>
-
+            <GuideBubble question="「いちばん大事なこと」がまだ決まっていないよ。">今の気持ちに近い答えを選んでみて。始めやすさや普段の使い方から、口座選びで重視したいことを整理できるよ。</GuideBubble>
             <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
               <span>5問・30秒で完了</span>
               <span>無料</span>

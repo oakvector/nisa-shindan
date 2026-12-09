@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("プライバシーポリシー", "プライバシーポリシー。口座選びの条件や判断材料を確認できます。", "/privacy");
@@ -13,7 +14,7 @@ export default function PrivacyPage() {
         <h1 className="mb-6 text-3xl font-bold md:text-4xl">
           プライバシーポリシー
         </h1>
-
+        <GuideBubble question="Cookieの設定はどこで変えられる？">使っているブラウザの設定から変更できるよ。サイトで扱う情報と利用目的はこのページにまとめてあるよ。</GuideBubble>
         <div className="space-y-6 text-gray-700">
           <p>
             本サイトでは、アクセス解析やサイト改善のために、

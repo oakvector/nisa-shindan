@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -88,14 +89,7 @@ export default function NisaBeginnerChoicePage() {
             <br />
             証券口座の選び方
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            NISAを始めたいけれど、証券口座が多くて違いが分からない。
-            そんなときは、いきなり会社名で決めるより、
-            まず「自分は何を重視したいのか」を整理した方が失敗しにくいです。
-            この記事では、初心者が見落としやすいポイントをシンプルにまとめます。
-          </p>
-
+          <GuideBubble question="はじめてのNISA、証券会社のどこを比べよう？">まず、投信を毎月積み立てたいのか、個別株を買いたいのかを決めよう。目的が決まると、比べたい費用や注文方法も絞れるよ。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論

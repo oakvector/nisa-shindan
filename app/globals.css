@@ -277,3 +277,71 @@ body {
 .heroPaths { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
 .heroPaths a + a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; font-weight: 750; color: var(--violet); font-size: 14px; }
 @media (max-width: 650px) { .heroPaths a + a { min-height: 32px; font-size: 12px; } }
+.mast nav .homeButton { background: #eee7f9; color: #4b367b; }
+.guideChat { max-width: 48rem; margin: 17px 0 21px; }
+.guideChat .guideBubble { gap: 10px; margin: 8px 0; align-items: flex-start; }
+.guideChat .guideFace { flex: 0 0 49px; width: 49px; height: 49px; }
+.guideChat .guideBubble p { margin: 0; padding: 9px 15px; font-weight: 500; }
+.guideChat .guideBubble p::before { top: 18px; }
+.readerTurn { flex-direction: row-reverse; }
+.readerTurn .guideFace { border-color: #dbdfbc; }
+.readerTurn .guideFace img { position: static; width: 100%; height: 100%; }
+.guideChat .readerTurn p { background: #f0f5df; border-color: #d7debc; color: #35472e; }
+.guideChat .readerTurn p::before { left: auto; right: -6px; transform: rotate(225deg); border-color: #d7debc; }
+.speaker, .heroQuestion strong, .heroSpeech strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.4; margin-bottom: 2px; color: #584176; }
+.readerTurn .speaker, .heroQuestion strong { color: #4b6434; }
+.heroQuestion { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.hero .heroQuestion img { width: 42px; height: 42px; border-radius: 50%; margin: 0; mask-image: none; }
+.hero .heroQuestion p { margin: 0; padding: 6px 12px; background: #edf4db; border-radius: 14px; font-size: clamp(13px,1.4vw,17px); }
+.hero .heroSpeech { margin-top: 5px; }
+.cardPage h1 { line-height: 1.24; margin-bottom: 20px; }
+.cardPage h1 span { display: inline-block; }
+.cardStudio { padding: clamp(16px,3vw,30px); background: #fff; border: 1px solid var(--line); border-radius: 24px; }
+.cardStudio h2 { margin: 0 0 16px; }
+.cardSlots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.cardSlot { position: relative; overflow: hidden; padding: clamp(10px,2vw,20px); border-radius: 16px; background: #eee7fa; }
+.cardSlot + .cardSlot { background: #e4f1e9; }
+.cardSlot label { display: grid; gap: 8px; font-size: 13px; font-weight: 700; }
+.cardSlot select { min-width: 0; width: 100%; min-height: 44px; border: 1px solid #9c93a8; border-radius: 9px; background: white; padding: 4px 5px; font-size: 16px; color: var(--ink); }
+.cardSlot a, .directoryGroup a { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+.cardSlot a { display: inline-block; margin-top: 9px; font-size: 14px; }
+.chatTopics { margin: 16px 0; border: 0; padding: 0; }
+.chatTopics legend { margin-bottom: 6px; font-weight: 700; }
+.chatTopics button { min-height: 44px; margin: 0 6px 4px 0; padding: 5px 14px; border-radius: 20px; border: 1px solid #cfc8d8; cursor: pointer; }
+.chatTopics button[aria-pressed=true] { background: #4d3c6a; color: #fff; border-color: #4d3c6a; }
+.cardStudio .guideChat { margin: 0; max-width: none; }
+.comparisonAnswer, .comparisonAnswer b { display: block; }
+.comparisonAnswer + .comparisonAnswer { margin-top: 8px; }
+.cardDirectory { margin: 30px 0; }
+.cardDirectory .brokerJumps { margin: 12px 0 20px; }
+.directoryGroup { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; padding: 16px; margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: white; scroll-margin-top: 12px; }
+.directoryGroup h3 { font-size: 19px; }
+.directoryGroup > a { font-size: 14px; }
+.directoryCard { grid-column: 1/-1; border-top: 1px solid var(--line); }
+.directoryCard summary { padding: 12px 4px; cursor: pointer; font-weight: 700; color: #473761; }
+.directoryCard summary::marker { color: #8a76a7; }
+.directoryCard > div { padding: 0 6px 12px; }
+.directoryCard p { margin-bottom: 6px; }
+.cardPage > .detailsLink { margin-top: 10px; }
+@media (max-width: 650px) {
+  .mast > div { flex-direction: column; align-items: flex-start; gap: 2px; padding-block: 6px; }
+  .mast nav { width: 100%; justify-content: space-between; }
+  .mast nav a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 5px; }
+  .guideChat .guideFace { flex-basis: 38px; width: 38px; height: 38px; }
+  .guideChat .guideBubble p { padding: 8px 11px; }
+  .hero .heroQuestion img { width: 30px; height: 30px; }
+  .heroQuestion { gap: 5px; }
+  .hero .heroQuestion p { padding: 6px 8px; }
+  .cardSlots { gap: 7px; }
+  .cardSlot a { font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .cardSlots { grid-template-columns: 1fr; }
+  .cardSlot { padding: 10px 12px; }
+  .cardSlot label { grid-template-columns: auto minmax(0,1fr); align-items: center; }
+  .cardSlot a { margin-top: 5px; }
+}
+.slotLinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin-top: 7px; font-size: 14px; }
+.slotLinks span { font-weight: 700; }
+.cardSlot .slotLinks a { margin: 0; }
+.directoryCard > div[id] { scroll-margin-top: 55px; }

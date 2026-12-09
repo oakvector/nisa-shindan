@@ -1,5 +1,6 @@
 "use client";
 
+import GuideBubble from "@/components/GuideBubble";
 import { useState } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -117,12 +118,7 @@ export default function ArticlesPage() {
             <br />
             <span className="whitespace-nowrap">違いを整理する</span>
           </h1>
-
-          <p className="max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
-            診断だけでなく、証券口座の違いや選び方を整理した記事も読めます。
-            まず記事で全体像をつかみ、そのあと診断で自分向けの候補を絞る流れがおすすめです。
-          </p>
-
+          <GuideBubble question="口座名もまだ決まっていないよ。どの記事から読む？">まず「NISA初心者の口座選び」で比べる軸を決めよう。候補が決まったら、会社名の付いた記事を開いてね。</GuideBubble>
           <div className="mt-6 flex flex-wrap gap-2.5">
             {["比較記事", "選び方ガイド", "各社の解説記事", "診断導線あり"].map((tag) => (
               <span

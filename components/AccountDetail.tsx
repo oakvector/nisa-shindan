@@ -11,6 +11,16 @@ const creatives: Partial<Record<AccountKey, string>> = {
   click: process.env.A8_GMO_STOCK_HTML, fxneo: process.env.A8_GMO_FX_HTML,
 };
 
+const accountQuestions: Record<AccountKey, string> = {
+  sbi: "積立だけにカードを使っても、ずっとポイントが付くの？",
+  rakuten: "楽天カードなら、どの投信でもポイントは同じ？",
+  monex: "dカードで月500円から始められる？",
+  matsui: "カードにJCBと書いてあれば使えるの？",
+  musmart: "手元に三菱UFJカードとau PAY カードがあるよ。どこが違うの？",
+  click: "画面に出ている株価が、そのまま用意する金額なの？",
+  fxneo: "1,000通貨と1万通貨だと、損失も変わる？",
+};
+
 export function accountMeta(id: AccountKey) {
   const account = accounts[id];
   return pageMeta(account.name + "の口座・申込条件", account.description, "/services/" + account.slug);
@@ -29,7 +39,7 @@ export default function AccountDetail({ id }: { id: AccountKey }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ <Link href={"/compare/" + topic}>{group}</Link> ／ {account.name}</nav>
     <header className="accountHeading"><h1>{account.name}</h1><p>{account.description}</p></header>
-    <GuideBubble>{account.guide}</GuideBubble>
+    <GuideBubble question={accountQuestions[id]}>{account.guide}</GuideBubble>
     {broker && <section className="quickFacts" aria-label="クレカ積立の早見表">
       <div><h2>毎月の積立額</h2><p>{broker.minimum === 1000 ? "原則" : ""}{broker.minimum.toLocaleString("ja-JP")}円〜10万円</p></div>
       <div><h2>対象カードの例</h2><p>{supported.map(c => c.name).join("、")}</p><Link href={"/cards#" + broker.slug}>カードの年会費を見る →</Link></div>

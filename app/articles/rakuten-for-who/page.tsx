@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
@@ -63,14 +64,7 @@ export default function RakutenForWhoPage() {
             <br />
             どんな人に向いている？
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            楽天証券は、NISAを始めるときの候補としてよく名前が挙がります。
-            実際、始めやすさや楽天ポイント活用のしやすさから、初心者にも選ばれやすい候補です。
-            ただし、誰にでも一番向いているとは限りません。
-            この記事では、楽天証券が向いている人と、他社も見た方がいい人を整理します。
-          </p>
-
+          <GuideBubble question="楽天カードを持っていたら、投信はどれでも同じ？">楽天ポイントの進呈率は積み立てる投信によって変わるよ。気になる投信の信託報酬も一緒に見てね。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論

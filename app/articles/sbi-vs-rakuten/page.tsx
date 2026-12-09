@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -96,14 +97,7 @@ export default function SbiVsRakutenPage() {
           <h1 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl">
             SBI証券と楽天証券の違いは？
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            NISAを始めるときに、SBI証券と楽天証券で迷う人はとても多いです。
-            どちらが良いかは一言では決められず、
-            「何を重視するか」で向いている候補が変わります。
-            この記事では、違いをシンプルに整理します。
-          </p>
-
+          <GuideBubble question="SBI証券と楽天証券、どっちから調べよう？">普段のカードを思い出してみよう。三井住友カード（NL）ならSBI証券、楽天カードなら楽天証券の積立条件から読めるよ。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論

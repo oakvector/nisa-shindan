@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("証券口座選びの診断一覧", "資産形成スタイル、口座選びの注意点、続けやすさを整理する3つの診断です。", "/shindan");
@@ -44,12 +45,7 @@ export default function ShindanIndexPage() {
             <br />
             <span className="whitespace-nowrap">診断を選ぶ</span>
           </h1>
-
-          <p className="max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
-            このサイトでは、証券口座選びをひとつの基準だけで決めないために、
-            3つの違う切り口から診断できる形にしています。
-            まずは今の自分にいちばん近いテーマを選んでください。
-          </p>
+          <GuideBubble question="3つの診断、どこから始めよう？">まだ選ぶ基準がないなら「資産形成スタイル診断」から。不安を整理したいときや、続け方を考えたいときは、そのテーマを選んでね。</GuideBubble>
         </div>
       </section>
 

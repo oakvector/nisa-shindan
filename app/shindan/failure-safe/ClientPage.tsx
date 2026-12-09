@@ -1,5 +1,6 @@
 "use client";
 
+import GuideBubble from "@/components/GuideBubble";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -44,13 +45,7 @@ export default function FailureSafeShindanPage() {
               <br />
               <span className="whitespace-nowrap">失敗しにくい口座タイプ診断</span>
             </h1>
-
-            <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-              5つの質問から、あなたが避けたい失敗や不安を整理します。
-              「むずかしすぎるのは嫌」「あとで後悔したくない」などの感覚から、
-              相性の良い候補を見つけやすくする診断です。
-            </p>
-
+            <GuideBubble question="間違った答えを選んだらどうしよう？">正解のあるテストじゃないよ。手続きや条件で、自分が特につまずきそうなところを選んでみて。</GuideBubble>
             <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
               <span>5問・30秒で完了</span>
               <span>無料</span>

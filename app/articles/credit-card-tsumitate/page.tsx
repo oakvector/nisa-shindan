@@ -8,7 +8,7 @@ export default function Page() {
   return <main className="editorial detail accountPage">
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ <Link href="/articles">記事一覧</Link> ／ クレカ積立</nav>
     <h1>クレカ積立のポイント、月1万円ならどう読む？</h1>
-    <GuideBubble>「0.5％」と書いてあっても、そのまま自分に当てはまるかな？　いつもの買い物額と、積み立てたい投信を手元に置いて見てみよう。</GuideBubble>
+    <GuideBubble question="還元率が0.5％なら、月1万円で毎回50ポイントもらえる？">カードごとに条件があるよ。いつもの買い物額と、積み立てたい投信を手元に置いて見てみよう。</GuideBubble>
     <section className="workedExample"><h2>同じ月1万円でも、付与の条件が違う</h2>
       <p>月1万円の0.5％は50円相当。12回なら600円相当です。これは、毎回対象になり、1ポイントを1円相当で使える場合の概算。積立元本12万円とは別に考えます。</p></section>
     <section><h2>手持ちのカードでは何を確認する？</h2><dl className="facts">

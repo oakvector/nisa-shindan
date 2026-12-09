@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -88,14 +89,7 @@ export default function MusmartForWhoPage() {
             <br />
             どんな人に向いている？
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            三菱UFJ eスマート証券は、診断で出てきても特徴がイメージしにくいと感じる人が多いです。
-            実際には、誰にでも同じように向くというより、
-            条件が合う人には相性を感じやすいタイプの候補です。
-            この記事では、向いている人と、他社も見た方がいい人を整理します。
-          </p>
-
+          <GuideBubble question="積立でPontaポイントを貯めたいな。">三菱UFJ eスマート証券では対象のau PAY カードが使えるよ。通常カードとゴールドでは条件が違うから、券種を確認してね。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論

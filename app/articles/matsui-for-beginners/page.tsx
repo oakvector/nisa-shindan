@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -86,14 +87,7 @@ export default function MatsuiForBeginnersPage() {
           <h1 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl">
             松井証券は初心者向きか？
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            松井証券は、初心者向けの候補としてよく名前が挙がります。
-            実際、シンプルさや始めやすさを重視する人とは相性が良い場面があります。
-            ただし、初心者向きかどうかは「どんな初心者か」で少し変わります。
-            この記事では、松井証券が向いている人と、他社も見た方がよい人を整理します。
-          </p>
-
+          <GuideBubble question="JCBのロゴがあるから松井証券で積み立てられる？">カード名と発行会社を見てみよう。松井証券の積立に使えるのは、JCBが発行する対象のオリジナルシリーズだよ。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論

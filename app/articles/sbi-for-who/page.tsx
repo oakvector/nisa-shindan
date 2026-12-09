@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
@@ -63,14 +64,7 @@ export default function SbiForWhoPage() {
             <br />
             どんな人に向いている？
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            SBI証券は、診断結果でも比較記事でもよく候補に出てくる証券口座です。
-            実際、総合力の高い候補として見られやすい一方で、
-            誰にでも一番合うとは限りません。
-            この記事では、SBI証券が向いている人と、他社も見た方がいい人を整理します。
-          </p>
-
+          <GuideBubble question="積立と日本株、SBI証券で両方試せる？">カードで投信を積み立てる方法と、対象の国内株をS株で1株から買う方法があるよ。やってみたい方から読んでね。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論

@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -345,7 +346,7 @@ export default async function FailureSafeResultPage({
                 <span className="whitespace-nowrap">{styleInfo.title}</span>
                 です
               </h1>
-
+              <GuideBubble question="この結果を口座選びにどう使うの？">診断で気になった点を、申込み前に確認する項目にしてみよう。カードなら券種、費用ならどんな取引でかかるかを確かめてね。</GuideBubble>
               <p className="text-base leading-8 text-slate-600 sm:text-lg">
                 {styleInfo.description}
               </p>

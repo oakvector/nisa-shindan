@@ -1,5 +1,6 @@
 "use client";
 
+import GuideBubble from "@/components/GuideBubble";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -44,13 +45,7 @@ export default function ContinueStyleShindanPage() {
               <br />
               <span className="whitespace-nowrap">続けやすい投資スタイル診断</span>
             </h1>
-
-            <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-              5つの質問から、あなたが無理なく続けやすい投資スタイルを整理します。
-              「手間を増やしたくない」「少しお得だと続きやすい」などの感覚から、
-              相性の良い候補を見つけやすくする診断です。
-            </p>
-
+            <GuideBubble question="続けられるか不安。どう答えればいい？">忙しい月の自分を思い浮かべてみよう。どれくらいの手間なら続きそうか、その感覚で選んでね。</GuideBubble>
             <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
               <span>5問・30秒で完了</span>
               <span>無料</span>

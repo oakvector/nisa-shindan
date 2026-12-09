@@ -13,7 +13,8 @@ export default function Home() {
     <section className="hero">
       <div className="heroCopy">
         <h1>はじめての口座、<br/><span>どう選ぶ？</span></h1>
-        <p className="heroSpeech">財布にどんなカードがある？<br/>そこから使える口座を探せるよ。</p>
+        <div className="heroQuestion"><Image src="/mame-bird.webp" width={44} height={44} alt="" /><p><strong>まめ</strong>口座って、どこから比べるの？</p></div>
+        <p className="heroSpeech"><strong>ポッケ</strong>いま使っているカードから探してみよう。</p>
         <div className="heroPaths"><a className="heroLink" href="#compare">条件から探す ↓</a><a href="#broker-pair">2社を見比べる ↓</a></div>
       </div>
       <Image src="/wallet-guide.webp" alt="" width={960} height={640} sizes="(max-width: 650px) 44vw, 48vw" priority />

@@ -1,3 +1,4 @@
+import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -88,14 +89,7 @@ export default function MonexForWhoPage() {
             <br />
             どんな人に向いている？
           </h1>
-
-          <p className="mb-6 text-base leading-8 text-slate-600 sm:text-lg">
-            マネックス証券は、診断結果で出てきても他社よりイメージしにくいと感じる人が多いです。
-            実際には、誰にでも一番向いているというより、
-            「将来の広がり」や「商品ラインナップ」を重視する人と相性が良い候補です。
-            この記事では、向いている人と、他社も見た方がいい人を整理します。
-          </p>
-
+          <GuideBubble question="dカードでマネックス証券を使いたい。どこを見ればいい？">まず毎月の積立額を決めよう。dカード積立は原則1銘柄1,000円からだよ。</GuideBubble>
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <p className="mb-3 text-sm font-semibold text-slate-950">
               先に結論
