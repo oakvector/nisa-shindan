@@ -1,3 +1,4 @@
+import { dCardFeeChange } from "@/lib/cardFees";
 export const cardBrokers = [
   { slug: "sbi-sec", question: "三井住友カード（NL）を積立専用にしてもいい？", highlight: "2年目以降の基本の積立還元は、前年の対象利用が10万円以上かで決まるよ。積立分はこの10万円には入らないよ。", points: "Vポイント", condition: "三井住友カード（NL）は入会年数と前年の対象利用額", name: "SBI証券", minimum: 100 },
   { slug: "rakuten-sec", question: "楽天カードなら、どの投信を選んでも同じ？", highlight: "貯まるのは楽天ポイント。投信ごとに還元率が違うから、候補の投信の信託報酬も一緒に見てみよう。", points: "楽天ポイント", condition: "積み立てる投信の代行手数料とカードの種類", name: "楽天証券", minimum: 100 },
@@ -18,6 +19,7 @@ type Card = {
   effectiveFrom?: string;
   effectiveThrough?: string;
   revision?: string;
+  feeChange?: typeof dCardFeeChange;
 };
 
 const matsuiRules = "https://www.matsui.co.jp/fund/card-investments/about/";
@@ -65,7 +67,7 @@ export const cards: Card[] = [
     rules: "https://kabu.com/item/fund/creditcard/default.html",
   },
   {
-    id: "d-card", revision: "年会費は2027年1月以降の対象利用で判定。条件未達時の初回請求は2028年2月以降。", name: "dカード", broker: "monex-sec", fee: "無料（2027年1月から条件変更）",
+    id: "d-card", feeChange:dCardFeeChange, revision: "年会費は2027年1月以降の対象利用で判定。条件未達時の初回請求は2028年2月以降。", name: "dカード", broker: "monex-sec", fee: "無料（2027年1月から条件変更）",
     pointTip: "積立額の区分ごとにdポイントを計算するよ。月にいくら積み立てるか決めてから見てみよう。",
     note: "ポイントは積立額の区分ごとに計算します。年会費は2027年1月から初年度無料、2年目以降は前年度に対象利用がない場合1,650円。請求は2028年2月以降です。",
     official: "https://dcard.docomo.ne.jp/st/dcard_compare_dcar/index.html", rules: dCardRules,

@@ -40,3 +40,10 @@ test("Monex spending bands, including half point bounds", () => {
     assert.deepEqual(calc("monex",{monthlySpend:String(spend)}).annual,[monthly*12,monthly*12]);
   assert.deepEqual(calc("monex",{amount:"1100",monthlySpend:"10000"}).annual,[60,84]);
 });
+
+test("SBI re-entry and unknown tenure retain the zero-point possibility", () => {
+  assert.deepEqual(calc("smbc-nl",{tenure:"rejoin",annualSpend:"100000"}).annual,[0,0]);
+  assert.deepEqual(calc("smbc-nl",{tenure:"",annualSpend:"100000"}).annual,[0,600]);
+  assert.deepEqual(calc("jcb-s",{monthlySpend:"0"}).annual,[0,0]);
+  assert.deepEqual(calc("jcb-s",{monthlySpend:""}).annual,[0,600]);
+});

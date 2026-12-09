@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles/sbi-vs-rakuten",
     "/articles/nisa-beginner-choice",
     "/articles/credit-card-tsumitate",
+    "/articles/sbi-tsumitate-zero",
+    "/articles/d-card-points",
     "/articles/matsui-for-beginners",
     "/articles/monex-for-who",
     "/articles/musmart-for-who",

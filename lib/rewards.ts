@@ -30,10 +30,10 @@ export function project(card: string, minimum: number, input: Conditions): Proje
   }
   switch (card) {
     case "smbc-nl": {
-      const qualified = input.tenure === "first" || (prev !== null && prev >= 100000);
-      const failed = input.tenure === "later" && prev !== null && prev < 100000;
+      const qualified = input.tenure === "first" || (input.tenure === "later" && prev !== null && prev >= 100000);
+      const failed = input.tenure === "rejoin" || (input.tenure === "later" && prev !== null && prev < 100000);
       const p = Math.ceil(m / 200);
-      return quote(qualified ? p : 0, failed ? 0 : p, qualified ? "0.5%" : failed ? "0%" : "0〜0.5%", "Vポイント", "基本付与は初年度0.5%。2年目以降は前年の対象利用10万円未満で0%。積立額は対象外。月ごとに端数切り上げ。");
+      return quote(qualified ? p : 0, failed ? 0 : p, qualified ? "0.5%" : failed ? "0%" : "0〜0.5%", "Vポイント", "初めて保有するカードの初年度は0.5%。同一カードを過去に保有した場合の再入会初年度は0%。2年目以降は前年の対象利用10万円未満で0%。積立額は対象外。月ごとに端数切り上げ。");
     }
     case "rakuten": {
       const low = input.fund === "high" ? 100 : 200;
@@ -79,7 +79,7 @@ export function formatRange([low, high]: Range) {
   return low === high ? low.toLocaleString("ja-JP") : low.toLocaleString("ja-JP") + "〜" + high.toLocaleString("ja-JP");
 }
 export function feeBreakEven(p: Projection) {
-  if (!p.fee) return "年会費の負担なし";
+  if (!p.fee) return "確認日時点の通常年会費は0円";
   if (!p.annual[0]) return "付与が0なら積立ポイントでは年会費を補えません";
   return "年会費を補う目安は1ポイントあたり" + (Math.ceil(100 * p.fee / p.annual[0]) / 100) + "円以上";
 }

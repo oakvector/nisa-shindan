@@ -17,6 +17,8 @@ export default function ArticlesPage() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
 
   const featured: Article[] = [
+    {title:"SBI証券の積立でポイントが付かない条件",description:"三井住友カード（NL）の保有歴と前年利用額で試算します。",href:"/articles/sbi-tsumitate-zero",tag:"選び方ガイド"},
+    {title:"dカードの積立額別ポイント計算",description:"月5万・7万・10万円の段階還元と年会費の条件を確認できます。",href:"/articles/d-card-points",tag:"比較記事"},
     {
       title: "SBI証券と楽天証券の違いは？",
       description:

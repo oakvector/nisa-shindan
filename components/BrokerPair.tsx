@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import useConditions from "./useConditions";
-import { cardFor } from "./NisaComparison";
-import { project, formatRange } from "@/lib/rewards";
+import { brokerProjection } from "@/lib/brokerProjection";
+import { formatRange } from "@/lib/rewards";
 import { brokerTerms } from "@/data/brokerTerms";
 import { ComparisonTracking } from "./ComparisonTracking";
 import GuideBubble from "@/components/GuideBubble";
@@ -23,7 +23,7 @@ export default function BrokerPair() {
   const [right, setRight] = useState<Broker>(cardBrokers[1]);
   const input = useConditions();
   const extra: typeof rows = [
-    { label: "入力条件での年間ポイント（NISA）", value: b => { const c = cardFor(b.slug,input); const r = input.card === "other-jcb" && b.slug === "matsui-sec" ? null : project(c.id,b.minimum,input); return r ? c.name + "：" + formatRange(r.annual) + " pt／年・年会費" + r.fee.toLocaleString("ja-JP") + "円" : "算定対象外"; } },
+    { label: "入力条件での年間ポイント（NISA）", value: b => { const {card:c, result:r} = brokerProjection(b,input); return r ? c.name + "：" + formatRange(r.annual) + " pt／年・年会費" + r.fee.toLocaleString("ja-JP") + "円" : "算定対象外"; } },
     { label: "単元未満株と費用", value: b => brokerTerms[b.slug].odd + "。" + brokerTerms[b.slug].cost },
   ];
   return <ComparisonTracking><section className="reading pairSection" id="broker-pair">

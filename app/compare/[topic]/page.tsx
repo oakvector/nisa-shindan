@@ -18,7 +18,7 @@ async function readTopic(params: Promise<{ topic: string }>) {
 }
 export async function generateMetadata({ params }: PageProps<"/compare/[topic]">) {
   const key = await readTopic(params);
-  return pageMeta(topics[key].title, topics[key].description, "/compare/" + key);
+  return pageMeta(topics[key].title, key === "nisa" ? "対象カードと積立額を指定し、5社の年間ポイントの幅・年会費・0％になる条件をグラフと比較表で確認できます。" : topics[key].description, "/compare/" + key);
 }
 
 const guides = {
@@ -39,6 +39,7 @@ export default async function Page({ params }: PageProps<"/compare/[topic]">) {
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ {topic.label}</nav>
     <h1>{topic.title}</h1><p className="intro">{topic.description}</p>
     <TopicNav selected={key}/>{key === "nisa" ? <><NisaComparison/><BrokerTable/><BrokerPair/></> : <CompareTool topic={key}/>}
+    {key === "nisa" && <section className="reading"><h2>試算の条件を詳しく調べる</h2><div className="readingGrid"><Link href="/articles/sbi-tsumitate-zero">SBI証券でポイントが付かないとき</Link><Link href="/articles/d-card-points">dカードで月5万・7万・10万円のポイントを計算</Link></div></section>}
     <section className="reading"><h2>{guide.heading}</h2><p><GlossaryText text={guide.text} /></p><Link href={guide.href}>{guide.link} →</Link>{key === "stocks" && <p><Link href="/shindan/one-share">1株デビュー診断で、自分の確認ポイントを知る →</Link></p>}</section>
   </main>;
 }

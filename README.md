@@ -23,6 +23,8 @@ NISAのカード積立、国内株の買付代金、FXの為替差損益を比�
 
 暗号資産比較の掲載箇所は `crypto_comparison` です。Coincheck（`coincheck`）とSBI VCトレード（`sbi-vc`）はA8、GMOコイン（`gmo-coin`）は `ACCESSTRADE_PROGRAM_REVIEWS` で管理します。承認済みの素材を設定する変数は、それぞれ `A8_COINCHECK_HTML`、`A8_SBI_VC_HTML`、`ACCESSTRADE_GMO_COIN_HTML` です。
 
+カード入会リンクは `card_directory` で管理します。例として三井住友カード（NL）のキーは `card-smbc-nl`。A8は `A8_PROGRAM_REVIEWS` と `A8_CARD_SMBC_NL_HTML`、アクセストレードは同形式の `ACCESSTRADE_PROGRAM_REVIEWS` と `ACCESSTRADE_CARD_SMBC_NL_HTML` を使います。提携先がテキストリンクの自由掲載を明示的に許可している場合は、素材HTMLの代わりに審査レコードの `directUrl` へ支給されたHTTPS URLをそのまま指定できます。直接URLにはPR表示と `rel="sponsored nofollow"` が付きます。支給素材の指定がある案件は原文HTMLを使います。未承認・停止・掲載箇所が不一致の場合は公式リンクです。設定後は本番環境で再ビルドしてください。
+
 ## 比較データ
 
 `data/cards.ts` が対象カード・公式条件・年会費案内、`data/brokerTerms.ts` が1株取引の条件、`lib/rewards.ts` が月別の付与単位・利用条件・確認日です。2026-12-09に掲載9券種を照合。マネックスカードの利用額条件は2026年10月買付分から。通常のdカードの年会費改定は2027年1月以降の利用が判定対象、課金は2028年2月以降です。発表日、適用日、終了日がある特典を区別し、1年分の予測に期間限定の最大還元率を使いません。

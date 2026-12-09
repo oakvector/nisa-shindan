@@ -1,3 +1,4 @@
+import OfferLink from "@/components/OfferLink";
 import Link from "next/link";
 import CardComparison from "@/components/CardComparison";
 import { cardBrokers, cards } from "@/data/cards";
@@ -18,8 +19,8 @@ export default function CardsPage() {
         {cards.filter(c => c.broker === b.slug).map(c => <details className="directoryCard" key={c.name}>
           <summary>{c.name}</summary><div id={"card-" + c.id}>
             <p><strong>本会員の年会費</strong>　{c.fee}</p><p>{c.note}</p>
-            {c.name === "dカード" && <a href="https://dcard.docomo.ne.jp/std/info/correction20260901.html">年会費の改定内容</a>}
-            <div className="cardActions"><a className="detailsLink" href={c.official}>{c.name}の入会条件（公式） →</a><a href={c.rules}>公式の積立条件</a></div>
+            {c.feeChange && <a href={c.feeChange.source}>年会費の改定内容</a>}
+            <div className="cardActions"><OfferLink slug={"card-"+c.id} placement="card_directory"/><a href={c.rules}>公式の積立条件</a></div>
           </div></details>)}
       </section>)}
     </section>
