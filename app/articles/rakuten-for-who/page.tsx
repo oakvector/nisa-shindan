@@ -128,7 +128,7 @@ export default function RakutenForWhoPage() {
               href="/shindan/continue-style"
               className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center font-medium text-slate-700 transition hover:bg-slate-100"
             >
-              続けやすさ診断を見る
+              積立の続け方診断へ
             </a>
           </div>
         </section>

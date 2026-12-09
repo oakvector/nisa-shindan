@@ -1,3 +1,4 @@
+import QuizResult from "@/components/QuizResult";
 import { cardBrokers, cards } from "@/data/cards";
 import { brokerTerms } from "@/data/brokerTerms";
 import OfferLink from "@/components/OfferLink";
@@ -10,6 +11,7 @@ export const metadata: Metadata = { title: "診断結果", robots: { index: fals
 
 type ResultPageProps = {
   searchParams: Promise<{
+    v?: string;
     card?: string; budget?: string; odd?: string;
     startMood?: string;
     firstCheck?: string;
@@ -76,6 +78,7 @@ const styleMaster: Record<StyleKey, StyleInfo> = {
 
 export default async function ResultPage({ searchParams }: ResultPageProps) {
   const params = await searchParams;
+  if (params.v === "2") return <QuizResult id="style" raw={params}/>;
 
   const startMood = params.startMood ?? "";
   const firstCheck = params.firstCheck ?? "";

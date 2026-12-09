@@ -1,3 +1,4 @@
+import QuizResult from "@/components/QuizResult";
 import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
@@ -8,6 +9,7 @@ export const metadata: Metadata = { title: "診断結果", robots: { index: fals
 
 type ResultPageProps = {
   searchParams: Promise<{
+    v?: string;
     idealPace?: string;
     feelGood?: string;
     manageFeeling?: string;
@@ -75,6 +77,7 @@ export default async function ContinueStyleResultPage({
   searchParams,
 }: ResultPageProps) {
   const params = await searchParams;
+  if (params.v === "2") return <QuizResult id="continue-style" raw={params}/>;
 
   const idealPace = params.idealPace ?? "";
   const feelGood = params.feelGood ?? "";

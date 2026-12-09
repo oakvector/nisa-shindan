@@ -10,7 +10,9 @@ import "./globals.css";
 export const metadata: Metadata = { metadataBase: new URL(origin), title: { default: siteName, template: `%s | ${siteName}` }, description: "積立・国内株・FXの使い方から証券口座の条件を比較できます。", icons: { icon: "/brand.svg" } };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ja"><body>
+  return <html lang="ja"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4671967144014123" crossOrigin="anonymous" />
+  </head><body>
     <header className="mast"><div><Link className="brand" href="/"><span aria-hidden="true" className="mark"/>{siteName}</Link>
     <MainNav/></div></header>
     <OfferProvider value={getOffers()}>{children}</OfferProvider><Measurement/>

@@ -152,7 +152,7 @@ export default function NisaBeginnerChoicePage() {
               href="/shindan/failure-safe"
               className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center font-medium text-slate-700 transition hover:bg-slate-100"
             >
-              失敗しにくい診断を見る
+              申込み前の準備診断へ
             </a>
           </div>
         </section>

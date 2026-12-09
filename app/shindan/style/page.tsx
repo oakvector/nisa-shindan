@@ -1,5 +1,10 @@
+import QuizEntry, { type QuizPageProps } from "@/components/QuizEntry";
+import { quizzes, quizPath } from "@/data/diagnoses";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("初心者の証券口座選び診断", "初心者の証券口座選び診断。口座選びの条件や判断材料を確認できます。", "/shindan/style");
+const id = "style";
+export const metadata = pageMeta(quizzes[id].title, quizzes[id].description, quizPath(id));
 
-export { default } from "./ClientPage";
+export default function Page(props: QuizPageProps) {
+  return <QuizEntry id={id} {...props}/>;
+}

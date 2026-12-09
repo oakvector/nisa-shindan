@@ -39,6 +39,6 @@ export default async function Page({ params }: PageProps<"/compare/[topic]">) {
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ {topic.label}</nav>
     <h1>{topic.title}</h1><p className="intro">{topic.description}</p>
     <TopicNav selected={key}/>{key === "nisa" ? <><NisaComparison/><BrokerTable/><BrokerPair/></> : <CompareTool topic={key}/>}
-    <section className="reading"><h2>{guide.heading}</h2><p><GlossaryText text={guide.text} /></p><Link href={guide.href}>{guide.link} →</Link></section>
+    <section className="reading"><h2>{guide.heading}</h2><p><GlossaryText text={guide.text} /></p><Link href={guide.href}>{guide.link} →</Link>{key === "stocks" && <p><Link href="/shindan/one-share">1株デビュー診断で、自分の確認ポイントを知る →</Link></p>}</section>
   </main>;
 }

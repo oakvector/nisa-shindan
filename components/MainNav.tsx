@@ -15,13 +15,12 @@ const items = [
 ];
 
 function sectionFor(path: string) {
-  if (path === "/result" || path.startsWith("/shindan/")) return "/shindan";
+  if (path === "/shindan" || path === "/result" || path.startsWith("/shindan/")) return "/shindan";
   if (path.startsWith("/glossary/")) return "/glossary";
   if (path === "/services/gmo-click") return "/compare/stocks";
   if (path === "/services/gmo-fxneo") return "/compare/fx";
   if (path === "/articles/credit-card-tsumitate") return "/cards";
-  if (path.startsWith("/services/") || path.startsWith("/articles/") ||
-      path === "/result" || path === "/shindan" || path.startsWith("/shindan/")) return "/compare/nisa";
+  if (path.startsWith("/services/") || path.startsWith("/articles/")) return "/compare/nisa";
   return path;
 }
 

@@ -25,8 +25,9 @@ export default function PrivacyPage() {
           </p>
 
           <p>
-            本サイトでは、広告配信やアクセス解析のためにCookie等を利用する場合があります。
-            Cookieの利用を希望しない場合は、ブラウザ設定により無効化することが可能です。
+            Google AdSenseでは、Googleとその広告配信パートナーがCookieを利用し、このサイトや他のサイトの閲覧履歴に応じた広告を表示する場合があります。
+            パーソナライズ広告は<a className="underline" href="https://myadcenter.google.com/">Googleの広告設定</a>から無効にできます。
+            データの取り扱いは<a className="underline" href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleの説明</a>をご覧ください。
           </p>
 
           <p>

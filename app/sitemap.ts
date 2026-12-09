@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/disclosure",
     "/shindan",
     "/shindan/style",
+    "/shindan/one-share",
     "/shindan/failure-safe",
     "/shindan/continue-style",
     "/articles",
