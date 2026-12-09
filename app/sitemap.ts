@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/compare/nisa",
     "/compare/stocks",
     "/compare/fx",
+    "/compare/crypto",
     "/services/gmo-click",
     "/services/gmo-fxneo",
     "/about",

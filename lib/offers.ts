@@ -1,5 +1,6 @@
 import "server-only";
 import { accounts, type AccountKey } from "@/data/accounts";
+import { exchanges } from "@/data/crypto";
 import type { PublicOffer } from "@/components/OfferLink";
 
 type Review = {
@@ -15,12 +16,23 @@ const legacyKeys: Partial<Record<AccountKey, string>> = {
   matsui: "A8_MATSUI_HTML", musmart: "A8_MUSMART_HTML", click: "A8_GMO_STOCK_HTML", fxneo: "A8_GMO_FX_HTML",
 };
 
+function readReviews(raw?: string): Record<string, Review> {
+  try { return JSON.parse(raw || "{}") ?? {}; } catch { return {}; }
+}
+
 export function getOffers(): Record<string, PublicOffer> {
-  let reviews: Partial<Record<AccountKey, Review>> = {};
-  try { reviews = JSON.parse(process.env.A8_PROGRAM_REVIEWS || "{}") ?? {}; } catch { /* Invalid configuration falls back to official links. */ }
-  return Object.fromEntries(Object.entries(accounts).map(([key, account]) => {
-    const review = reviews[key as AccountKey];
-    const html = process.env[legacyKeys[key as AccountKey] ?? ("A8_" + key.toUpperCase() + "_HTML")];
+  const a8 = readReviews(process.env.A8_PROGRAM_REVIEWS);
+  const accessTrade = readReviews(process.env.ACCESSTRADE_PROGRAM_REVIEWS);
+  const entries: {account: {slug: string; name: string; official: string}; review?: Review; html?: string}[] = Object.entries(accounts).map(([key, account]) => ({
+    account, review: a8[key], html: process.env[legacyKeys[key as AccountKey] ?? ("A8_" + key.toUpperCase() + "_HTML")],
+  }));
+  for (const account of exchanges) {
+    const isAccessTrade = account.slug === "gmo-coin";
+    const prefix = isAccessTrade ? "ACCESSTRADE" : "A8";
+    const key = account.slug.replaceAll("-", "_").toUpperCase();
+    entries.push({account, review: (isAccessTrade ? accessTrade : a8)[account.slug], html: process.env[prefix + "_" + key + "_HTML"]});
+  }
+  return Object.fromEntries(entries.map(({account, review, html}) => {
     const tag = html?.match(/<a\b[^>]*>/i)?.[0];
     const rel = tag?.match(/\srel=["']([^"']*)["']/i)?.[1].split(/\s+/);
     const approved = review?.status === "approved" && review.enabled === true && typeof review.programId === "string" && review.programId.trim() &&

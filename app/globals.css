@@ -97,7 +97,7 @@ body {
 .heroLink, .action, .creative a { background: #3d3059; color: white; }
 .heroLink:hover, .action:hover { background: #58437e; }
 #compare { scroll-margin-top: 12px; }
-.topicnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.topicnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
 .topicnav a {
   display: flex;
   align-items: center;
@@ -113,6 +113,7 @@ body {
 .topicIcon { font: bold 25px/1 sans-serif; }
 .topic-nisa { background: #dfefe2; color: #225239; }
 .topic-stocks { background: #fff0d9; color: #684622; }
+.topic-crypto { background: #fce7cb; color: #704514; }
 .topic-fx { background: #ece8fb; color: #51437d; }
 .topicnav a[aria-current], .topicnav a:hover { border-color: currentColor; }
 .workbench, .reading, .decision {
@@ -184,7 +185,7 @@ body {
   .hero p br { display: none; }
   .hero img { height: auto; width: 100%; }
   .heroLink { font-size: 13px; padding: 7px 12px; }
-  .topicnav { gap: 6px; margin: 12px 0; }
+  .topicnav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
   .topicnav a { flex-direction: column; gap: 5px; border-radius: 14px; padding: 8px 1px; font-size: 13px; }
   .topicIcon { font-size: 21px; }
   .workbench, .reading, .decision { border-radius: 18px; }

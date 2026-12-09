@@ -10,6 +10,7 @@ const items = [
   { href: "/cards", label: "カード" },
   { href: "/compare/stocks", label: "国内株" },
   { href: "/compare/fx", label: "FX" },
+  { href: "/compare/crypto", label: "暗号資産" },
   { href: "/glossary", label: "用語集" },
   { href: "/disclosure", label: "比較の基準" },
 ];

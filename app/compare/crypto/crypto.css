@@ -1,0 +1,22 @@
+.cryptoHero {margin-top:18px;padding:clamp(20px,4vw,44px);border:1px solid #d9ccec;border-radius:24px;background:linear-gradient(110deg,#f1eafb,#fff8e8)}
+.cryptoHero p {max-width:46em;margin:8px 0 12px;line-height:1.75}
+.cryptoHero p:first-child {font-weight:700;color:var(--violet)}
+.cryptoHero h1 {margin:5px 0;font-weight:850;line-height:1.2}
+.cryptoHero h1 em {font-style:normal;color:var(--violet)}
+.cryptoHero a {display:inline-block;background:var(--violet);color:white;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.cryptoInputs {display:flex;flex-wrap:wrap;gap:10px 20px}
+.cryptoInputs label {display:grid;gap:4px;font-weight:700}
+.cryptoInputs select {color:var(--ink);background:white;border:1px solid #c9bfd5;border-radius:9px;padding:9px 13px;min-height:44px}
+.cryptoCalc table {width:100%;border-collapse:collapse;table-layout:fixed}
+.cryptoCalc th,.cryptoCalc td {padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.cryptoCalc thead th {background:#f3eff8}
+.cryptoCalc td small {display:block;margin-top:5px}
+.cryptoYes {color:#215c48}
+.cryptoNo {color:#84442a}
+.cryptoCards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.cryptoCards article {background:#fcfafc;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+.cryptoCards h3 {font-size:1.16rem;font-weight:800}
+.cryptoCards small {color:var(--muted)}
+.cryptoSources {display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.9rem;margin-bottom:12px}
+.cryptoCards .officialAction {margin-top:auto}
+@media(max-width:520px){.cryptoCalc th,.cryptoCalc td {padding:8px 4px;font-size:.83rem}.cryptoInputs {gap:8px}.cryptoInputs label {font-size:.87rem}.cryptoCalc th:first-child {width:26%}}
