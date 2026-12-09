@@ -1,17 +1,11 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "マネックス証券はどんな人に向いている？",
-  description:
-    "マネックス証券が向いている人の特徴を整理した記事です。商品ラインナップや将来の広がり、自由度を重視する人向けの特徴がわかります。",
-  alternates: {
-    canonical: "/articles/monex-for-who",
-  },
-};
+export const metadata = pageMeta("マネックス証券はどんな人に向いている？", "マネックス証券が向いている人の特徴を整理した記事です。商品ラインナップや将来の広がり、自由度を重視する人向けの特徴がわかります。", "/articles/monex-for-who");
 
 export default function MonexForWhoPage() {
   const strongPoints = [
@@ -153,7 +147,7 @@ export default function MonexForWhoPage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan/failure-safe"
@@ -180,6 +174,7 @@ export default function MonexForWhoPage() {
 <RelatedArticles heading="将来の広がりを重視する人向けの関連記事" articles={relatedArticles} />
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="monex-sec" placement="article"/> </section>
     </main>
   );
 }

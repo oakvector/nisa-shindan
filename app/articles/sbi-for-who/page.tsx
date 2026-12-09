@@ -1,16 +1,10 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "SBI証券はどんな人に向いている？",
-  description:
-    "SBI証券が向いている人の特徴を整理した記事です。総合力、選択肢の広さ、将来の広がりを重視する人向けの特徴がわかります。",
-  alternates: {
-    canonical: "/articles/sbi-for-who",
-  },
-};
+export const metadata = pageMeta("SBI証券はどんな人に向いている？", "SBI証券が向いている人の特徴を整理した記事です。総合力、選択肢の広さ、将来の広がりを重視する人向けの特徴がわかります。", "/articles/sbi-for-who");
 
 export default function SbiForWhoPage() {
   const strongPoints = [
@@ -128,7 +122,7 @@ export default function SbiForWhoPage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan/failure-safe"
@@ -153,6 +147,7 @@ export default function SbiForWhoPage() {
       </article>
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="sbi-sec" placement="article"/> </section>
     </main>
   );
 }

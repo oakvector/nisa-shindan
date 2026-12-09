@@ -1,17 +1,11 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "SBI証券と楽天証券の違いは？",
-  description:
-    "SBI証券と楽天証券の違いを、NISA初心者向けにわかりやすく整理した比較記事です。使いやすさ、ポイント活用、選択肢の広さの違いを確認できます。",
-  alternates: {
-    canonical: "/articles/sbi-vs-rakuten",
-  },
-};
+export const metadata = pageMeta("SBI証券と楽天証券の違いは？", "SBI証券と楽天証券の違いを、NISA初心者向けにわかりやすく整理した比較記事です。使いやすさ、ポイント活用、選択肢の広さの違いを確認できます。", "/articles/sbi-vs-rakuten");
 
 export default function SbiVsRakutenPage() {
   const compareRows = [
@@ -244,7 +238,7 @@ export default function SbiVsRakutenPage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan"
@@ -271,6 +265,7 @@ export default function SbiVsRakutenPage() {
 <RelatedArticles heading="比較している2社をもっと知る" articles={relatedArticles} />
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="sbi-sec" placement="article"/> <OfferLink slug="rakuten-sec" placement="article"/> </section>
     </main>
   );
 }

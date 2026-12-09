@@ -2,16 +2,9 @@ import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "NISA初心者に向いている証券口座の選び方",
-  description:
-    "NISA初心者が証券口座を選ぶときに見落としやすいポイントを整理した記事です。使いやすさ、続けやすさ、お得さ、将来の広がりの考え方がわかります。",
-  alternates: {
-    canonical: "/articles/nisa-beginner-choice",
-  },
-};
+export const metadata = pageMeta("NISA初心者に向いている証券口座の選び方", "NISA初心者が証券口座を選ぶときに見落としやすいポイントを整理した記事です。使いやすさ、続けやすさ、お得さ、将来の広がりの考え方がわかります。", "/articles/nisa-beginner-choice");
 
 export default function NisaBeginnerChoicePage() {
   const points = [
@@ -153,7 +146,7 @@ export default function NisaBeginnerChoicePage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan/failure-safe"

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cards, cardBrokers } from "@/data/cards";
+import { ComparisonTracking, ResultView } from "./ComparisonTracking";
 import GuideBubble from "@/components/GuideBubble";
 import GlossaryText from "@/components/GlossaryText";
 
@@ -51,7 +52,7 @@ export default function CardComparison() {
     answer = <>{[first,second].map(card => <span className="comparisonAnswer" key={card.name}><b>{card.name}</b><GlossaryText text={card.pointTip} /></span>)}</>;
   }
 
-  return <section className="cardStudio" aria-labelledby="compare-cards-title">
+  return <ComparisonTracking><section className="cardStudio" aria-labelledby="compare-cards-title">
     <h2 id="compare-cards-title">気になる2枚を選んでみよう</h2>
     <div className="cardSlots">{[first,second].map((card,i) => <div className="cardSlot" key={i}>
       <label><span>{i === 0 ? "1枚目" : "2枚目"}のカード</span>
@@ -68,7 +69,7 @@ export default function CardComparison() {
       </div>
     </div>)}</div>
     <fieldset className="chatTopics"><legend>何を比べる？</legend>{prompts.map(item =>
-      <button key={item.label} type="button" aria-pressed={topic.label === item.label} onClick={() => setTopic(item)}>{item.label}</button>)}</fieldset>
-    <div aria-live="polite" aria-atomic="true"><GuideBubble question={topic.question}>{answer}</GuideBubble></div>
-  </section>;
+      <button data-preset key={item.label} type="button" aria-pressed={topic.label === item.label} onClick={() => setTopic(item)}>{item.label}</button>)}</fieldset>
+    <ResultView revision={[first.id,second.id,topic.label].join("-")}><div aria-live="polite" aria-atomic="true"><GuideBubble question={topic.question}>{answer}</GuideBubble></div></ResultView>
+  </section></ComparisonTracking>;
 }

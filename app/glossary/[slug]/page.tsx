@@ -34,7 +34,7 @@ export default async function TermPage({ params }: Props) {
     ],
   };
   return <main className="editorial glossary termPage">
-    <Breadcrumbs items={crumbs} />
+    <Breadcrumbs structured={false} items={crumbs} />
     <article>
       <header className="glossaryIntro"><span className="termReading">{t.reading}</span><h1>{name}とは？</h1><p>{t.definition}</p></header>
       <section><h2>たとえば、こんな場面</h2><p>{t.example}</p></section>

@@ -1,3 +1,6 @@
+import { cardBrokers, cards } from "@/data/cards";
+import { brokerTerms } from "@/data/brokerTerms";
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -7,6 +10,7 @@ export const metadata: Metadata = { title: "診断結果", robots: { index: fals
 
 type ResultPageProps = {
   searchParams: Promise<{
+    card?: string; budget?: string; odd?: string;
     startMood?: string;
     firstCheck?: string;
     continueStyle?: string;
@@ -186,6 +190,7 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     addBroker("松井証券", 2);
     addBroker("楽天証券", 2);
   }
+  if (firstCheck === "support") addStyle("simple_safe", 2);
   if (firstCheck === "points") {
     addStyle("reward_use", 3);
     addBroker("SBI証券", 3);
@@ -330,7 +335,13 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     }
   });
 
-  const sortedResults = [...brokers].sort((a, b) => b.score - a.score).slice(0, 3);
+  const requested = cards.find(c => c.id === params.card);
+  const amount = [100,500,1000,10000,50000,100000].includes(Number(params.budget)) ? Number(params.budget) : 0;
+  const wantOdd = params.odd === "yes";
+  const sortedResults = brokers.filter(item => {
+    const b = cardBrokers.find(b => b.slug === item.slug)!;
+    return (!requested || requested.broker === b.slug) && (!amount || amount >= b.minimum) && (!wantOdd || b.slug !== "matsui-sec");
+  }).sort((a, b) => b.score - a.score).slice(0, 3);
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
@@ -394,6 +405,9 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
           </div>
 
           <div className="space-y-5">
+            <section className="reading"><h2>候補を絞った条件</h2><p>{requested?.name ?? "カード指定なし"} ／ {amount ? "月" + amount.toLocaleString("ja-JP") + "円" : "積立額未定"} ／ {wantOdd ? "国内株を1株から購入" : "株数の指定なし"}</p>
+              <p>取引条件を満たす口座から、5問の回答で重視した特徴への加点順に最大3社を表示します。スコアは編集上の目安です。広告報酬は使いません。</p>
+              {!sortedResults.length && <p>すべての条件を満たす候補はありません。カードか積立額を変えて比較できます。</p>}<Link href="/compare/nisa">積立額とカードを変更して比較 →</Link></section>
             {sortedResults.map((item, index) => (
               <section
                 key={item.name}
@@ -428,7 +442,7 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
                 <h2 className="text-2xl font-bold text-slate-950">{item.name}</h2>
                 <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                  {item.reason}
+                  {item.reason} {requested && requested.name + "で積立可能。"}{wantOdd && brokerTerms[cardBrokers.find(b=>b.slug===item.slug)!.slug].odd + "。"}
                 </p>
 
                 <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_0.9fr]">
@@ -448,18 +462,19 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
                       比較時の注意点
                     </p>
                     <p className="text-sm leading-6 text-slate-600">
-                      {item.caution}
+                      {item.caution} {firstCheck === "support" && "相談窓口を重視する場合は、公式サイトで口座開設前の問い合わせ方法と受付時間をご確認ください。"}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={`/services/${item.slug}`}
+                    data-placement="diagnosis_result" href={`/services/${item.slug}`}
                     className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
                   >
                     詳細を見る
                   </a>
+                  <OfferLink slug={item.slug} placement="diagnosis_result"/>
 
                   <Link
                     href="/compare/nisa"
@@ -501,6 +516,7 @@ function mapStartMood(value: string) {
 }
 
 function mapFirstCheck(value: string) {
+  if (value === "support") return "相談窓口を重視";
   if (value === "easy_screen") return "画面や操作がわかりやすいこと";
   if (value === "points") return "ポイントや還元があること";
   if (value === "balance") return "いろいろ見たときに全体のバランスがいいこと";

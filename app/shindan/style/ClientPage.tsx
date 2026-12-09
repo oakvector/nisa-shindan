@@ -1,5 +1,7 @@
 "use client";
 
+import { cards } from "@/data/cards";
+import { saveConditions } from "@/components/useConditions";
 import GuideBubble from "@/components/GuideBubble";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -13,6 +15,10 @@ export default function StyleShindanPage() {
   const [featureFeeling, setFeatureFeeling] = useState("");
   const [oneYearLater, setOneYearLater] = useState("");
 
+  const [card, setCard] = useState("");
+  const [budget, setBudget] = useState("");
+  const [odd, setOdd] = useState(false);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -24,6 +30,10 @@ export default function StyleShindanPage() {
       oneYearLater,
     });
 
+    if (card) params.set("card", card);
+    if (budget) params.set("budget", budget);
+    if (odd) params.set("odd", "yes");
+    saveConditions({card, ...(budget ? {amount:budget} : {})});
     router.push(`/result?${params.toString()}`);
   };
 
@@ -43,7 +53,7 @@ export default function StyleShindanPage() {
             <h1 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl">
               あなたの
               <br />
-              <span className="whitespace-nowrap">資産形成スタイル診断</span>
+              <span className="whitespace-nowrap">証券口座選び診断</span>
             </h1>
             <GuideBubble question="「いちばん大事なこと」がまだ決まっていないよ。">今の気持ちに近い答えを選んでみて。始めやすさや普段の使い方から、口座選びで重視したいことを整理できるよ。</GuideBubble>
             <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
@@ -146,6 +156,7 @@ export default function StyleShindanPage() {
                   onChange={setFirstCheck}
                   label="ポイントや還元があること"
                 />
+                <RadioOption name="firstCheck" value="support" checked={firstCheck === "support"} onChange={setFirstCheck} label="手続きで困ったときの相談窓口があること"/>
                 <RadioOption
                   name="firstCheck"
                   value="balance"
@@ -271,6 +282,11 @@ export default function StyleShindanPage() {
                 </p>
               </div>
 
+              <fieldset className="diagnosisForm"><legend>取引の希望（任意）</legend>
+                <label>積立に使いたいカード<select value={card} onChange={e=>setCard(e.target.value)}><option value="">指定なし</option>{cards.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+                <label>毎月の積立予定額<select value={budget} onChange={e=>setBudget(e.target.value)}><option value="">未定</option>{[100,500,1000,10000,50000,100000].map(n=><option key={n} value={n}>{n.toLocaleString("ja-JP")}円</option>)}</select></label>
+                <label><span><input type="checkbox" checked={odd} onChange={e=>setOdd(e.target.checked)}/> 国内株を1株から買いたい</span></label>
+              </fieldset>
               <button
                 type="submit"
                 disabled={!allAnswered}

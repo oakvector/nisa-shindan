@@ -1,24 +1,31 @@
 import Link from "next/link";
-import GuideBubble from "@/components/GuideBubble";
+import { cards, cardBrokers } from "@/data/cards";
+import { project, formatRange, initialConditions, reviewDate } from "@/lib/rewards";
 import { pageMeta } from "@/lib/seo";
+import OfferLink from "@/components/OfferLink";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import GuideBubble from "@/components/GuideBubble";
 
-export const metadata = pageMeta("クレカ積立のポイント条件の読み方｜月1万円で比較", "月1万円の積立を例に、年会費、普段の買い物額、対象ファンドの違いがポイントにどう影響するかを説明します。", "/articles/credit-card-tsumitate");
-
+export const metadata = pageMeta("月1万円のクレカ積立は年何ポイント？ 0％の条件と年会費の損益分岐点", "5社の対象カードを同じ積立額で試算。買い物をしない場合、年間利用条件を満たす場合、年会費のあるカードとの差を具体例で比較します。", "/articles/credit-card-tsumitate");
 export default function Page() {
-  return <main className="editorial detail accountPage">
-    <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ <Link href="/articles">記事一覧</Link> ／ クレカ積立</nav>
-    <h1>クレカ積立のポイント、月1万円ならどう読む？</h1>
-    <GuideBubble question="還元率が0.5％なら、月1万円で毎回50ポイントもらえる？">カードごとに条件があるよ。いつもの買い物額と、積み立てたい投信を手元に置いて見てみよう。</GuideBubble>
-    <section className="workedExample"><h2>同じ月1万円でも、付与の条件が違う</h2>
-      <p>月1万円の0.5％は50円相当。12回なら600円相当です。これは、毎回対象になり、1ポイントを1円相当で使える場合の概算。積立元本12万円とは別に考えます。</p></section>
-    <section><h2>手持ちのカードでは何を確認する？</h2><dl className="facts">
-      <div><dt>三井住友カード（NL）</dt><dd>基本の積立還元は初年度0.5％。2年目以降は前年の対象利用が10万円以上かを確認します。毎月1万円を積み立てても、積立分はこの判定に入りません。<br/><a href="https://www.smbc-card.com/nyukai/merit/tsumitate_details_classic.jsp">三井住友カードの適用条件</a></dd></div>
-      <div><dt>楽天カード</dt><dd>通常カードでは、ファンドの代行手数料が年率0.4％（税込）未満なら積立額の0.5％、同0.4％以上なら1％が目安です。代行手数料は保有コストの一部なので、還元率と一緒にファンドの信託報酬を確認します。<br/><a href="https://www.rakuten-sec.co.jp/web/rfund/guide/creditcard/list.html">楽天証券のファンド別還元率</a></dd></div>
-      <div><dt>JCB カード S・W</dt><dd>松井証券では積立以外の対象ショッピングが月5万円未満の場合、これらのカードの積立分にポイントは付きません。普段の対象利用が月3万円なら、積立額を増やしてもこの条件は満たせません。<br/><a href="https://www.matsui.co.jp/fund/card-investments/rule/">松井証券のカード別の条件</a></dd></div>
-    </dl></section>
-    <section className="reading"><h2>カードを増やす前に、年会費も引いてみよう</h2>
-      <p>仮に積立で年間600円相当が付き、カードの年会費が1,000円なら、積立特典だけで見ると年400円の持ち出しです。すでに持っているカード、新しく作るカードの順に試すと、自分にとっての差額がわかります。</p>
-      <div className="readingGrid"><Link href="/compare/nisa#broker-pair">証券会社2社の条件を比べる →</Link><Link href="/cards">5社の対象カードと年会費を見る →</Link></div>
-    </section>
+  const example = { ...initialConditions, tenure:"later", fund:"low", annualSpend:"0", monthlySpend:"0" };
+  const examples = ["smbc-nl","rakuten","jcb-s","au-pay","d-card"];
+  const gold = project("d-gold-u",1000,{...example,amount:"100000"})!;
+  const standard = project("d-card",1000,{...example,amount:"100000"})!;
+  const difference = gold.annual[0] - standard.annual[0];
+  return <main className="editorial detail accountPage"><Breadcrumbs items={[{label:"ホーム",href:"/"},{label:"記事一覧",href:"/articles"},{label:"月1万円のクレカ積立"}]}/>
+    <h1>月1万円のクレカ積立は、年間何ポイント？</h1>
+    <p>月1万円を12回積み立てると、元本は12万円です。同じ金額でも、積立以外にカードを使わない人と、普段の買い物にも使う人では、付くポイントが変わります。</p>
+    <section className="reading"><h2>積立専用にした場合の年間ポイント</h2><p>NISAで同じ対象投信を12回購入し、カードは2年目、積立以外の対象利用は0円と仮定。楽天は代行手数料が年0.4%未満の投信です。期間限定特典を除きます。</p>
+    <dl className="facts">{examples.map(id=>{const c=cards.find(c=>c.id===id)!;const b=cardBrokers.find(b=>b.slug===c.broker)!;const r=project(id,b.minimum,example)!;
+      return <div key={id}><dt><Link href={"/services/"+c.broker}>{b.name}</Link><small className="block">{c.name}</small></dt><dd><strong>{formatRange(r.annual)} {r.unit}／年</strong><p>{r.condition}</p><a href={c.rules}>公式条件</a></dd></div>;
+    })}</dl><Link className="detailsLink" href="/compare/nisa">自分の利用額で再計算する →</Link></section>
+    <section><h2>年会費の差を積立だけで補える？</h2><p>通常のdカードとdカード GOLD UでNISAに月10万円を積み立てる例です。通常カードは年{formatRange(standard.annual)}ポイント、GOLD Uは年{formatRange(gold.annual)}ポイントで、差は{difference.toLocaleString("ja-JP")}ポイントです。</p>
+    <p>仮に1ポイントを1円で使い切れ、GOLD Uの年会費{gold.fee.toLocaleString("ja-JP")}円が満額かかるなら、積立の差から年会費を引くと年{(difference-gold.fee).toLocaleString("ja-JP")}円相当。月1万円では2枚の基本付与数は同じで、積立による上乗せだけでは年会費を補えません。年会費の優遇やポイントの使い道で結論は変わります。</p>
+    <p><a href={cards.find(c=>c.id==="d-gold-u")!.official}>GOLD Uの年会費と優遇条件</a> ／ <Link href="/services/monex-sec">マネックス証券の口座条件</Link></p></section>
+    <GuideBubble question="あと少し買い物すれば還元が増えるときは？">増えるポイントと、追加で払う買い物代を別々に見てみよう。普段の買い物だけで条件を満たせるかが出発点だよ。</GuideBubble>
+    <section className="reading"><h2>カードを持たずに始める場合</h2><p>NISAは税制上の制度で、クレジットカードは支払い方法のひとつです。カードを作る前に、希望の証券会社で現金決済の投信積立や口座への入金方法を確認できます。</p><Link href="/compare/nisa#broker-table">5社の最低積立額と詳細を見る →</Link></section>
+    <p className="note">条件確認日　{reviewDate} ／ <Link href="/how-it-works">試算の根拠と対象範囲</Link></p>
+    <OfferLink slug="monex-sec" placement="article"/>
   </main>;
 }

@@ -1,16 +1,10 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "楽天証券はどんな人に向いている？",
-  description:
-    "楽天証券が向いている人の特徴を整理した記事です。始めやすさ、楽天ポイント活用、なじみやすさを重視する人向けの特徴がわかります。",
-  alternates: {
-    canonical: "/articles/rakuten-for-who",
-  },
-};
+export const metadata = pageMeta("楽天証券はどんな人に向いている？", "楽天証券が向いている人の特徴を整理した記事です。始めやすさ、楽天ポイント活用、なじみやすさを重視する人向けの特徴がわかります。", "/articles/rakuten-for-who");
 
 export default function RakutenForWhoPage() {
   const strongPoints = [
@@ -128,7 +122,7 @@ export default function RakutenForWhoPage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan/continue-style"
@@ -153,6 +147,7 @@ export default function RakutenForWhoPage() {
       </article>
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="rakuten-sec" placement="article"/> </section>
     </main>
   );
 }

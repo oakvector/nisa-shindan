@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/", label: "ホーム" },
   { href: "/compare/nisa", label: "NISA" },
+  { href: "/shindan", label: "診断" },
   { href: "/cards", label: "カード" },
   { href: "/compare/stocks", label: "国内株" },
   { href: "/compare/fx", label: "FX" },
@@ -14,6 +15,7 @@ const items = [
 ];
 
 function sectionFor(path: string) {
+  if (path === "/result" || path.startsWith("/shindan/")) return "/shindan";
   if (path.startsWith("/glossary/")) return "/glossary";
   if (path === "/services/gmo-click") return "/compare/stocks";
   if (path === "/services/gmo-fxneo") return "/compare/fx";

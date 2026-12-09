@@ -424,3 +424,36 @@ body {
   .mast nav { justify-content: space-between; }
   .mast nav a[href="/disclosure"] { position: absolute; right: 0; top: 4px; }
 }
+
+.home .hero h1 {font-size:clamp(26px,3.8vw,55px)}
+.home .heroDialogue {padding-block:12px}
+.home .heroDialogue p {margin:0;font-size:clamp(15px,2vw,19px)}
+.heroDialogue small,.fiveTable small,.offerUnit small {display:block}
+.diagnosisIntro {display:flex;align-items:center;gap:14px;background:#eff5e4;border-radius:20px;padding:16px 20px}
+.diagnosisIntro img {width:48px;height:48px;flex-shrink:0}
+.diagnosisIntro a,.workbench a:not(.officialAction):not(.detailsLink),.reading td a,.home>.note a,.serviceLinks a {color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+.officialAction,.offerUnit {display:inline-block;margin:5px 0}
+.officialAction {background:#47335f;color:white!important;border-radius:13px;padding:10px 14px;font-weight:700;text-decoration:none!important}
+.fiveTable {width:100%;border-collapse:collapse;text-align:left;line-height:1.65}
+.fiveTable th,.fiveTable td {vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
+.fiveTable thead {background:#f1ecfa}
+.fiveTable small {font-weight:400;font-size:14px}
+.simOptions {margin:12px 0}
+.simOptions summary {cursor:pointer;color:var(--violet);font-weight:650;padding:6px 0}
+.reference {display:grid;gap:4px;max-width:24rem;margin:12px 0}
+.reference select,.diagnosisForm select {padding:8px;border:1px solid var(--line);border-radius:8px;background:white;min-height:44px}
+.metric strong {font-size:24px;color:var(--ink)}
+.openSteps {list-style:decimal;padding-left:1.4em;line-height:1.9}
+.diagnosisForm {display:grid;gap:14px}
+.diagnosisForm label {display:grid;gap:5px}
+@media(max-width:760px){
+.fiveTable,.fiveTable tbody,.fiveTable tr,.fiveTable td,.fiveTable tbody th {display:block}
+.fiveTable thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fiveTable tbody tr {border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:10px}
+.fiveTable td,.fiveTable th {border:0;padding:4px 8px}
+}
+@media(max-width:650px){.home .hero h1{font-size:clamp(22px,5.2vw,33px)}.heroPaths>a{min-height:44px}.mast nav{flex-wrap:wrap}}
+
+.keepWords {white-space:nowrap}
+.diagnosisIntro {margin-block:16px}
+.diagnosisIntro img {border-radius:50%}

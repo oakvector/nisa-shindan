@@ -1,17 +1,11 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "松井証券は初心者向きか？",
-  description:
-    "松井証券が初心者向きと言われる理由と、どんな人に向いているかを整理した記事です。始めやすさ、シンプルさ、安心感を重視する人向けの特徴がわかります。",
-  alternates: {
-    canonical: "/articles/matsui-for-beginners",
-  },
-};
+export const metadata = pageMeta("松井証券は初心者向きか？", "松井証券が初心者向きと言われる理由と、どんな人に向いているかを整理した記事です。始めやすさ、シンプルさ、安心感を重視する人向けの特徴がわかります。", "/articles/matsui-for-beginners");
 
 export default function MatsuiForBeginnersPage() {
   const merits = [
@@ -151,7 +145,7 @@ export default function MatsuiForBeginnersPage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan/failure-safe"
@@ -178,6 +172,7 @@ export default function MatsuiForBeginnersPage() {
 <RelatedArticles heading="初心者向けであわせて読みたい記事" articles={relatedArticles} />
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="matsui-sec" placement="article"/> </section>
     </main>
   );
 }

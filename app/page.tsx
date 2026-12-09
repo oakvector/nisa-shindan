@@ -1,27 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import CompareTool from "@/components/CompareTool";
-import BrokerPair from "@/components/BrokerPair";
-import TopicNav from "@/components/TopicNav";
+import { NisaComparison, BrokerTable } from "@/components/NisaComparison";
 import { pageMeta, origin, siteName } from "@/lib/seo";
 
-export const metadata = pageMeta(`NISAの証券口座比較とクレカ積立の選び方 | ${siteName}`, "手持ちのカードと積立額からNISAの証券口座を比較。国内株の買付代金とFXの為替差損益も試算し、目的に合う公式の取引条件を確認できます。", "/");
-
+export const metadata = pageMeta("証券口座選び診断・NISA対応5社比較 | かぶポッケ", "手持ちのカードや毎月の積立額から証券口座の候補を探せます。登録不要の診断、NISA対応5社の条件表、国内株やFXの試算を無料で利用できます。", "/");
 export default function Home() {
   return <main className="editorial home">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:siteName,url:origin})}}/>
     <section className="hero">
-      <h1>はじめての口座、<br/><span>どう選ぶ？</span></h1>
-      <div className="heroDialogue">
-        <div className="heroQuestion"><Image src="/mame-bird.webp" width={44} height={44} alt="" /><p><strong>まめ</strong>口座って、どこから比べるの？</p></div>
-        <p className="heroSpeech"><strong>ポッケ</strong>いま使っているカードから探してみよう。</p>
-      </div>
-      <div className="heroPaths"><a className="heroLink" href="#compare">条件から探す ↓</a><a href="#broker-pair">2社を見比べる ↓</a></div>
-      <Image className="heroArt" src="/wallet-guide.webp" alt="" width={960} height={640} sizes="(max-width: 650px) 32vw, 48vw" priority />
+      <h1>あなたに合う<wbr/><b className="keepWords">証券口座を、</b><br/><span>かんたん比較。</span></h1>
+      <div className="heroDialogue"><p>手持ちのカードと毎月の積立額から、NISAの口座候補を探せます。</p><small>登録不要・無料 ／ 証券会社・カード会社の公式情報を参照</small></div>
+      <div className="heroPaths"><Link className="heroLink" href="/shindan/style">自分に合う口座を探す →</Link><a href="#broker-table">証券会社5社を比較する ↓</a></div>
+      <Image className="heroArt" src="/wallet-guide.webp" alt="" width={960} height={640} sizes="(max-width: 650px) 32vw, 480px" priority />
     </section>
-    <div id="compare"><TopicNav selected="nisa"/></div><CompareTool topic="nisa"/>
-    <BrokerPair/>
-    <section className="reading"><h2>口座選びのヒント</h2>
-    <div className="readingGrid"><Link href="/articles/credit-card-tsumitate">クレカ積立の還元条件を読む →</Link><Link href="/compare/stocks">1株と100株の買付代金を比べる →</Link><Link href="/compare/fx">為替が1円動いたときの損失を知る →</Link><Link href="/glossary">投資用語の意味を調べる →</Link></div></section>
+    <section className="diagnosisIntro"><Image src="/mame-bird.webp" alt="" width={48} height={48}/><div><h2>何を比べればいいか迷ったら</h2><p>5問と取引の希望から、候補とその理由がわかります。</p><Link href="/shindan/style">口座選び診断へ →</Link>　<Link href="/shindan">ほかの診断を見る</Link></div></section>
+    <div id="compare"><NisaComparison compact/></div><BrokerTable/>
+    <section className="reading"><h2>目的から比較する</h2><div className="readingGrid"><Link href="/compare/nisa">クレカ積立の年間ポイントと2社比較 →</Link><Link href="/compare/stocks">1株・100株の買付代金を比べる →</Link><Link href="/compare/fx">FXの為替差損益を試算する →</Link></div></section>
+    <section className="reading"><h2>口座選びのヒント</h2><div className="readingGrid"><Link href="/articles/credit-card-tsumitate">月1万円のポイントと年会費を比べる →</Link><Link href="/articles/nisa-beginner-choice">はじめてのNISA口座の選び方 →</Link><Link href="/glossary">初心者の投資用語集 →</Link></div></section>
+    <p className="note"><Link href="/about">運営・編集方針</Link>　<Link href="/disclosure">比較の基準と広告掲載について</Link></p>
   </main>;
 }

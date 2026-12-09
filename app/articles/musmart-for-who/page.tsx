@@ -1,17 +1,11 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "三菱UFJ eスマート証券はどんな人に向いている？",
-  description:
-    "三菱UFJ eスマート証券が向いている人の特徴を整理した記事です。少額から始めたい人や、お得さと続けやすさのバランスを重視する人向けの特徴がわかります。",
-  alternates: {
-    canonical: "/articles/musmart-for-who",
-  },
-};
+export const metadata = pageMeta("三菱UFJ eスマート証券はどんな人に向いている？", "三菱UFJ eスマート証券が向いている人の特徴を整理した記事です。少額から始めたい人や、お得さと続けやすさのバランスを重視する人向けの特徴がわかります。", "/articles/musmart-for-who");
 
 export default function MusmartForWhoPage() {
   const strongPoints = [
@@ -153,7 +147,7 @@ export default function MusmartForWhoPage() {
               href="/shindan/style"
               className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
             >
-              資産形成スタイル診断をやってみる
+              証券口座選び診断をやってみる
             </a>
             <a
               href="/shindan/continue-style"
@@ -180,6 +174,7 @@ export default function MusmartForWhoPage() {
 <RelatedArticles heading="お得さと続けやすさで比較したい人向けの関連記事" articles={relatedArticles} />
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="musmart-sec" placement="article"/> </section>
     </main>
   );
 }

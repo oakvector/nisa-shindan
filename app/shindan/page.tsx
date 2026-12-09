@@ -6,7 +6,7 @@ export const metadata = pageMeta("証券口座選びの診断一覧", "資産形
 export default function ShindanIndexPage() {
   const diagnoses = [
     {
-      title: "あなたの資産形成スタイル診断",
+      title: "初心者の証券口座選び診断",
       description:
         "自分がどんな考え方で口座を選ぶと納得しやすいかを整理する、いちばん基本の診断です。",
       href: "/shindan/style",
@@ -45,7 +45,7 @@ export default function ShindanIndexPage() {
             <br />
             <span className="whitespace-nowrap">診断を選ぶ</span>
           </h1>
-          <GuideBubble question="3つの診断、どこから始めよう？">まだ選ぶ基準がないなら「資産形成スタイル診断」から。不安を整理したいときや、続け方を考えたいときは、そのテーマを選んでね。</GuideBubble>
+          <GuideBubble question="3つの診断、どこから始めよう？">まだ選ぶ基準がないなら「証券口座選び診断」から。不安を整理したいときや、続け方を考えたいときは、そのテーマを選んでね。</GuideBubble>
         </div>
       </section>
 

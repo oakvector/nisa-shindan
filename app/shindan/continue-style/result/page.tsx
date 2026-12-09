@@ -1,3 +1,4 @@
+import OfferLink from "@/components/OfferLink";
 import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -454,11 +455,12 @@ export default async function ContinueStyleResultPage({
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={`/services/${item.slug}`}
+                    data-placement="diagnosis_result" href={`/services/${item.slug}`}
                     className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
                   >
                     詳細を見る
                   </a>
+                  <OfferLink slug={item.slug} placement="diagnosis_result"/>
 
                   <Link
                     href="/compare/nisa"

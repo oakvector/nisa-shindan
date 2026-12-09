@@ -15,10 +15,13 @@ type Card = {
   pointTip: string;
   official: string;
   rules: string;
+  effectiveFrom?: string;
+  effectiveThrough?: string;
+  revision?: string;
 };
 
 const matsuiRules = "https://www.matsui.co.jp/fund/card-investments/about/";
-const dCardRules = "https://info.monex.co.jp/fund/tsumitate/card-tsumitate/dcard/about.html";
+const dCardRules = "https://info.monex.co.jp/fund/tsumitate/card-tsumitate/dcard/index.html";
 
 export const cards: Card[] = [
   {
@@ -26,14 +29,14 @@ export const cards: Card[] = [
     pointTip: "積立分は年間カード利用額に入らないよ。2年目からは前年の対象利用が10万円以上か確かめよう。",
     note: "Vポイントがたまります。入会初年度と2年目以降で条件が異なり、積立額は年間カード利用額の集計対象外です。",
     official: "https://www.smbc-card.com/nyukai/card/numberless.jsp",
-    rules: "https://www.smbc-card.com/mem/for_sbi/tsumitate/index.jsp",
+    rules: "https://www.smbc-card.com/nyukai/merit/tsumitate_details_classic.jsp",
   },
   {
     id: "rakuten", name: "楽天カード", broker: "rakuten-sec", fee: "無料",
     pointTip: "同じ楽天カードでも、積み立てる投信によって付くポイントが変わるよ。",
     note: "楽天ポイントの進呈率は、積み立てる投資信託の代行手数料によって変わります。家族カードは対象外です。",
     official: "https://www.rakuten-card.co.jp/card/rakuten-card/",
-    rules: "https://www.rakuten-sec.co.jp/web/rfund/guide/creditcard.html",
+    rules: "https://www.rakuten-sec.co.jp/web/rfund/guide/creditcard/list.html",
   },
   {
     id: "jcb-s", name: "JCB カード S", broker: "matsui-sec", fee: "無料",
@@ -62,7 +65,7 @@ export const cards: Card[] = [
     rules: "https://kabu.com/item/fund/creditcard/default.html",
   },
   {
-    id: "d-card", name: "dカード", broker: "monex-sec", fee: "無料（2027年1月から条件変更）",
+    id: "d-card", revision: "年会費は2027年1月以降の対象利用で判定。条件未達時の初回請求は2028年2月以降。", name: "dカード", broker: "monex-sec", fee: "無料（2027年1月から条件変更）",
     pointTip: "積立額の区分ごとにdポイントを計算するよ。月にいくら積み立てるか決めてから見てみよう。",
     note: "ポイントは積立額の区分ごとに計算します。年会費は2027年1月から初年度無料、2年目以降は前年度に対象利用がない場合1,650円。請求は2028年2月以降です。",
     official: "https://dcard.docomo.ne.jp/st/dcard_compare_dcar/index.html", rules: dCardRules,
@@ -74,7 +77,7 @@ export const cards: Card[] = [
     official: "https://dcard.docomo.ne.jp/st/dcard_goldu/", rules: dCardRules,
   },
   {
-    id: "monex", name: "マネックスカード", broker: "monex-sec", fee: "無料",
+    id: "monex", effectiveFrom: "2026-10-01", revision: "2026年10月買付分から積立以外の対象利用額を判定。", name: "マネックスカード", broker: "monex-sec", fee: "無料",
     pointTip: "積立額に加えて、積立以外のショッピング利用額もポイントの条件になるよ。",
     note: "マネックス証券の口座からカードを申し込みます。2026年10月買付分から、積立以外のショッピング利用額も積立ポイントの判定に使われます。",
     official: "https://info.monex.co.jp/fund/tsumitate/card-tsumitate/monex-card/apply.html",
