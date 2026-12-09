@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import GuideBubble from "@/components/GuideBubble";
 import { useState } from "react";
 import { cardBrokers, cards } from "@/data/cards";
 
@@ -29,5 +30,10 @@ export default function BrokerPair() {
         <tr><td>{row.value(left)}</td><td>{row.value(right)}</td></tr></tbody>)}
       <tfoot><tr>{[left,right].map(b => <td key={b.slug}><Link href={"/services/" + b.slug} aria-label={b.name + "の特徴を読む"}>口座の特徴を読む →</Link></td>)}</tr></tfoot>
     </table>
+    <GuideBubble question="月500円から始めるなら、この2社で違いはある？">
+      {left.minimum === right.minimum
+        ? `どちらも月100円からなので、積立額は範囲内だよ。${left.name}なら${left.points}、${right.name}なら${right.points}。次は手持ちのカードが使える方を見てね。`
+        : `月500円なら${left.minimum < right.minimum ? left.name : right.name}が設定範囲に入るよ。マネックス証券のカード積立は原則1銘柄1,000円からなんだ。`}
+    </GuideBubble>
   </section>;
 }

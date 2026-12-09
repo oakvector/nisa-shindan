@@ -1,9 +1,9 @@
 export const cardBrokers = [
-  { slug: "sbi-sec", points: "Vポイント", condition: "三井住友カード（NL）は入会年数と前年の対象利用額", name: "SBI証券", minimum: 100 },
-  { slug: "rakuten-sec", points: "楽天ポイント", condition: "積み立てる投信の代行手数料とカードの種類", name: "楽天証券", minimum: 100 },
-  { slug: "matsui-sec", points: "J-POINT", condition: "JCBの券種と積立以外の月間ショッピング額", name: "松井証券", minimum: 100 },
-  { slug: "musmart-sec", points: "グローバルポイント／Pontaポイント", condition: "発行会社と券種。au PAYの通常カードは200円で1ポイント", name: "三菱UFJ eスマート証券", minimum: 100 },
-  { slug: "monex-sec", points: "dポイント／マネックスポイント", condition: "カードと積立額。マネックスカードは普段の買い物額も影響", name: "マネックス証券", minimum: 1000 },
+  { slug: "sbi-sec", question: "三井住友カード（NL）を積立専用にしてもいい？", highlight: "2年目以降の基本の積立還元は、前年の対象利用が10万円以上かで決まるよ。積立分はこの10万円には入らないよ。", points: "Vポイント", condition: "三井住友カード（NL）は入会年数と前年の対象利用額", name: "SBI証券", minimum: 100 },
+  { slug: "rakuten-sec", question: "楽天カードなら、どの投信を選んでも同じ？", highlight: "貯まるのは楽天ポイント。投信ごとに還元率が違うから、候補の投信の信託報酬も一緒に見てみよう。", points: "楽天ポイント", condition: "積み立てる投信の代行手数料とカードの種類", name: "楽天証券", minimum: 100 },
+  { slug: "matsui-sec", question: "JCB カード Wを持っていたら、どこを見る？", highlight: "松井証券で使えるのはJCB発行の対象券種だよ。S・Wの積立ポイントは、普段の対象ショッピングが月5万円に届くかで変わるよ。", points: "J-POINT", condition: "JCBの券種と積立以外の月間ショッピング額", name: "松井証券", minimum: 100 },
+  { slug: "musmart-sec", question: "au PAY カードと三菱UFJカード、どっちを使おう？", highlight: "どちらも対象券種があるよ。au PAY カードはPontaポイント、三菱UFJカードはグローバルポイント。普段使う方から見てね。", points: "グローバルポイント／Pontaポイント", condition: "発行会社と券種。au PAYの通常カードは200円で1ポイント", name: "三菱UFJ eスマート証券", minimum: 100 },
+  { slug: "monex-sec", question: "dカードとマネックスカード、選ぶ基準は？", highlight: "どちらも原則1銘柄1,000円から。dカードはdポイント、マネックスカードはマネックスポイントが貯まるよ。", points: "dポイント／マネックスポイント", condition: "カードと積立額。マネックスカードは普段の買い物額も影響", name: "マネックス証券", minimum: 1000 },
 ] as const;
 
 type Card = {
@@ -43,7 +43,7 @@ export const cards: Card[] = [
   },
   {
     id: "jcb-w", name: "JCB カード W", broker: "matsui-sec", fee: "無料",
-    pointTip: "普段の買い物の還元率と積立分は別だよ。積立以外の対象ショッピングが月5万円以上か見てね。",
+    pointTip: "JCB カード Wは、積立以外の対象ショッピングが月5万円未満だと積立分のポイントが付かないよ。積立額はその5万円に含まれないよ。",
     note: "新規入会は18〜39歳が対象。通常の買い物と積立ではポイント条件が異なり、積立以外の対象利用が月5万円以上かを確認します。",
     official: "https://www.jcb.co.jp/promotion/ordercard/w/", rules: matsuiRules,
   },

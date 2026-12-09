@@ -57,7 +57,7 @@ body {
 .mark { width: 38px; height: 38px; background: url("/brand.svg") center / contain no-repeat; }
 .mast nav, .foot nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; font-weight: 700; }
 .mast nav a, .foot nav a { padding: 8px 11px; border-radius: 12px; }
-.mast nav a:hover, .foot nav a:hover { background: #efe9fd; color: var(--violet); }
+@media (hover: hover) { .mast nav a:hover, .foot nav a:hover { background: #efe9fd; color: var(--violet); } }
 .editorial { max-width: calc(var(--content) + 64px); margin: auto; padding: 0 32px 64px; }
 .editorial :is(h1, h2, h3) { font-weight: 800; line-height: 1.4; letter-spacing: -.035em; }
 .hero {
@@ -222,16 +222,16 @@ body {
   border: 2px solid #e0d5ee; border-radius: 50%; overflow: hidden; background: #e9e3fa;
 }
 .guideFace img { position: absolute; top: -2%; left: -30%; width: 155%; max-width: none; height: auto; }
-.guideBubble p, .hero .heroSpeech {
+.guideBubble .speech, .hero .heroSpeech {
   position: relative; margin: 0; padding: 12px 17px; background: #f4effb;
   border: 1px solid #dfd3ed; border-radius: 17px; color: #48365a; line-height: 1.8; font-weight: 650;
 }
-.guideBubble p { max-width: 48em; }
-.guideBubble p::before, .heroSpeech::after {
+.guideBubble .speech { max-width: 48em; }
+.guideBubble .speech::before, .heroSpeech::after {
   content: ""; position: absolute; top: calc(50% - 5px); width: 10px; height: 10px;
   border-left: 1px solid #dfd3ed; border-bottom: 1px solid #dfd3ed; background: inherit;
 }
-.guideBubble p::before { left: -6px; transform: rotate(45deg); }
+.guideBubble .speech::before { left: -6px; transform: rotate(45deg); }
 .hero .heroSpeech { display: table; margin: 12px 0 18px; background: #fffaf1; font-size: clamp(14px, 1.6vw, 19px); }
 .heroSpeech::after { right: -6px; transform: rotate(225deg); }
 .chooseCard, .backChoices { display: flex; gap: 8px 22px; flex-wrap: wrap; }
@@ -267,8 +267,8 @@ body {
 @media (max-width: 650px) {
   .guideBubble { gap: 9px; align-items: flex-start; }
   .guideFace { flex-basis: 45px; width: 45px; height: 45px; }
-  .guideBubble p { font-size: 14px; padding: 10px 12px; }
-  .guideBubble p::before { top: 16px; }
+  .guideBubble .speech { font-size: 14px; padding: 10px 12px; }
+  .guideBubble .speech::before { top: 16px; }
   .hero .heroSpeech { padding: 7px 10px; margin: 9px 0 12px; font-size: 13px; }
   .quickFacts { grid-template-columns: 1fr; gap: 8px; }
   .pairTable td, .pairTable thead th { padding: 9px; }
@@ -277,17 +277,17 @@ body {
 .heroPaths { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
 .heroPaths a + a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; font-weight: 750; color: var(--violet); font-size: 14px; }
 @media (max-width: 650px) { .heroPaths a + a { min-height: 32px; font-size: 12px; } }
-.mast nav .homeButton { background: #eee7f9; color: #4b367b; }
+.mast nav a[aria-current] { background: #eee7f9; color: #4b367b; }
 .guideChat { max-width: 48rem; margin: 17px 0 21px; }
 .guideChat .guideBubble { gap: 10px; margin: 8px 0; align-items: flex-start; }
 .guideChat .guideFace { flex: 0 0 49px; width: 49px; height: 49px; }
-.guideChat .guideBubble p { margin: 0; padding: 9px 15px; font-weight: 500; }
-.guideChat .guideBubble p::before { top: 18px; }
+.guideChat .guideBubble .speech { margin: 0; padding: 9px 15px; font-weight: 500; }
+.guideChat .guideBubble .speech::before { top: 18px; }
 .readerTurn { flex-direction: row-reverse; }
 .readerTurn .guideFace { border-color: #dbdfbc; }
 .readerTurn .guideFace img { position: static; width: 100%; height: 100%; }
-.guideChat .readerTurn p { background: #f0f5df; border-color: #d7debc; color: #35472e; }
-.guideChat .readerTurn p::before { left: auto; right: -6px; transform: rotate(225deg); border-color: #d7debc; }
+.guideChat .readerTurn .speech { background: #f0f5df; border-color: #d7debc; color: #35472e; }
+.guideChat .readerTurn .speech::before { left: auto; right: -6px; transform: rotate(225deg); border-color: #d7debc; }
 .speaker, .heroQuestion strong, .heroSpeech strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.4; margin-bottom: 2px; color: #584176; }
 .readerTurn .speaker, .heroQuestion strong { color: #4b6434; }
 .heroQuestion { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
@@ -328,7 +328,7 @@ body {
   .mast nav { width: 100%; justify-content: space-between; }
   .mast nav a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 5px; }
   .guideChat .guideFace { flex-basis: 38px; width: 38px; height: 38px; }
-  .guideChat .guideBubble p { padding: 8px 11px; }
+  .guideChat .guideBubble .speech { padding: 8px 11px; }
   .hero .heroQuestion img { width: 30px; height: 30px; }
   .heroQuestion { gap: 5px; }
   .hero .heroQuestion p { padding: 6px 8px; }
@@ -345,3 +345,26 @@ body {
 .slotLinks span { font-weight: 700; }
 .cardSlot .slotLinks a { margin: 0; }
 .directoryCard > div[id] { scroll-margin-top: 55px; }
+/* Keep a broker's explanation and its next steps together at every width. */
+.candidates.resultCards { grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr)); align-items: stretch; }
+.candidates.resultCards li { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 17px; min-width: 0; }
+.resultCards .matchReason { font-size: 13px; }
+.resultCards .guideChat { margin: 0; }
+.resultCards .guideBubble { gap: 8px; }
+.resultCards .guideBubble .speech { padding: 6px 10px; font-size: 14px; line-height: 1.65; }
+.resultCards .guideFace { width: 33px; height: 33px; flex-basis: 33px; }
+.resultCards .guideBubble .speech::before { top: 11px; }
+.resultLinks { margin-top: auto; display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.resultLinks a:last-child, .skipToOffer { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.resultLinks a { display: inline-flex; align-items: center; min-height: 42px; }
+.resultCards .cardConditions { align-self: flex-start; font-size: 13px; }
+.skipToOffer { display: inline-block; padding-block: 6px; }
+.accountQuestions { margin-block: 24px; }
+.accountQuestions details { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin: 8px 0; }
+.accountQuestions summary { padding: 12px 15px; cursor: pointer; font-weight: 700; }
+.questionName { color: #476033; background: #eff4e0; padding: 3px 7px; border-radius: 8px; margin-right: 8px; font-size: 12px; }
+.accountQuestions .guideChat { margin: 0; padding: 0 15px 9px; }
+.accountPage .workedExample .guideChat, .accountPage .decision .guideChat { margin: 12px 0; }
+.accountPage .decision { scroll-margin-top: 14px; }
+.accountPage .decision .action, .accountPage .decision .creative { margin-top: 10px; }
+.accountPage .decision aside > strong { margin-top: 8px; display: block; }

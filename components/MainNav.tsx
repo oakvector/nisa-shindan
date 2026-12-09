@@ -1,0 +1,30 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const items = [
+  { href: "/", label: "ホーム" },
+  { href: "/compare/nisa", label: "NISA" },
+  { href: "/cards", label: "カード" },
+  { href: "/compare/stocks", label: "国内株" },
+  { href: "/compare/fx", label: "FX" },
+  { href: "/disclosure", label: "比較の基準" },
+];
+
+function sectionFor(path: string) {
+  if (path === "/services/gmo-click") return "/compare/stocks";
+  if (path === "/services/gmo-fxneo") return "/compare/fx";
+  if (path === "/articles/credit-card-tsumitate") return "/cards";
+  if (path.startsWith("/services/") || path.startsWith("/articles/") ||
+      path === "/result" || path === "/shindan" || path.startsWith("/shindan/")) return "/compare/nisa";
+  return path;
+}
+
+export default function MainNav() {
+  const path = usePathname();
+  const section = sectionFor(path);
+  return <nav aria-label="主要メニュー">{items.map(({ href, label }) =>
+    <Link key={href} href={href} aria-current={href === section ? (path === href ? "page" : "location") : undefined}>{label}</Link>
+  )}</nav>;
+}

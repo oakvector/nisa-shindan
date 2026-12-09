@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cards, cardBrokers } from "@/data/cards";
 import GuideBubble from "@/components/GuideBubble";
 
@@ -18,6 +18,22 @@ export default function CardComparison() {
   const [first, setFirst] = useState(cards[0]);
   const [second, setSecond] = useState(cards[1]);
   const [topic, setTopic] = useState<(typeof prompts)[number]>(prompts[0]);
+  useEffect(() => {
+    function revealCard() {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith("card-")) return;
+      const target = document.getElementById(id);
+      const details = target?.closest("details");
+      if (target && details && !details.open) {
+        details.open = true;
+        target.scrollIntoView({ block: "start" });
+      }
+    }
+    revealCard();
+    window.addEventListener("hashchange", revealCard);
+    return () => window.removeEventListener("hashchange", revealCard);
+  }, []);
+
   const left = brokerFor(first);
   const right = brokerFor(second);
   const minimum = (n: number) => n === 1000 ? "原則月1,000円" : "月100円";
