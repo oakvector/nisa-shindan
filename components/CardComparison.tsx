@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { cards, cardBrokers } from "@/data/cards";
 import GuideBubble from "@/components/GuideBubble";
+import GlossaryText from "@/components/GlossaryText";
 
 const prompts = [
   { label: "積立額", question: "月いくらから積み立てられるの？" },
@@ -47,7 +48,7 @@ export default function CardComparison() {
       ? "この2枚はどちらも本会員の年会費が無料だよ。次は「ポイント」を押して、いつもの買い物で条件を満たせるか見てみよう。"
       : <>{first.name}は{first.fee}。<br/>{second.name}は{second.fee}。{[first, second].some(c => c.name === "dカード") && "通常のdカードは、2027年1月から前年の対象利用の有無で翌年以降の年会費が変わるよ。"}</>;
   } else {
-    answer = <>{[first,second].map(card => <span className="comparisonAnswer" key={card.name}><b>{card.name}</b>{card.pointTip}</span>)}</>;
+    answer = <>{[first,second].map(card => <span className="comparisonAnswer" key={card.name}><b>{card.name}</b><GlossaryText text={card.pointTip} /></span>)}</>;
   }
 
   return <section className="cardStudio" aria-labelledby="compare-cards-title">

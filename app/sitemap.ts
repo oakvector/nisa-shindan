@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 
 import { origin } from "@/lib/seo";
+import { terms } from "@/data/glossary";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/cards",
+    "/glossary",
+    ...terms.map(t => "/glossary/" + t.slug),
     "/compare/nisa",
     "/compare/stocks",
     "/compare/fx",

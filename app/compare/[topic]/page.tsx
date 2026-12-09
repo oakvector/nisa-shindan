@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CompareTool from "@/components/CompareTool";
+import GlossaryText from "@/components/GlossaryText";
 import BrokerPair from "@/components/BrokerPair";
 import TopicNav from "@/components/TopicNav";
 import { topics, type Topic } from "@/data/accounts";
@@ -37,6 +38,6 @@ export default async function Page({ params }: PageProps<"/compare/[topic]">) {
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ {topic.label}</nav>
     <h1>{topic.title}</h1><p className="intro">{topic.description}</p>
     <TopicNav selected={key}/><CompareTool topic={key}/>{key === "nisa" && <BrokerPair/>}
-    <section className="reading"><h2>{guide.heading}</h2><p>{guide.text}</p><Link href={guide.href}>{guide.link} →</Link></section>
+    <section className="reading"><h2>{guide.heading}</h2><p><GlossaryText text={guide.text} /></p><Link href={guide.href}>{guide.link} →</Link></section>
   </main>;
 }
