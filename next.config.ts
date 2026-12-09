@@ -4,8 +4,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{
       source: "/:path*",
-      has: [{ type: "host", value: "nisa-shindan\\.vercel\\.app" }],
-      destination: "https://kabupokke.vercel.app/:path*",
+      has: [{ type: "host", value: "(?:nisa-shindan|kabupokke)\\.vercel\\.app" }],
+      destination: "https://kabupokke.com/:path*",
       permanent: true,
     }];
   },

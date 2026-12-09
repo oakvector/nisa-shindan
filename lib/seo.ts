@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const siteName = "かぶポッケ";
-export const origin = "https://kabupokke.vercel.app";
+export const origin = "https://kabupokke.com";
 
 export function pageMeta(title: string, description: string, path: string): Metadata {
   return {
