@@ -1,33 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { origin, siteName } from "@/lib/seo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+export const metadata: Metadata = { metadataBase: new URL(origin), title: { default: siteName, template: `%s | ${siteName}` }, description: "積立・国内株・FXの使い方から証券口座の条件を比較できます。", icons: { icon: "/brand.svg" } };
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "NISA向け証券口座診断",
-  description: "比較と診断で、証券口座選びをわかりやすく。",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html
-      lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="ja"><body>
+    <header className="mast"><div><Link className="brand" href="/"><span aria-hidden="true" className="mark"/>{siteName}</Link>
+    <nav aria-label="主要メニュー"><Link href="/compare/nisa">NISA</Link><Link href="/compare/stocks">国内株</Link><Link href="/compare/fx">FX</Link><Link href="/disclosure">比較の基準</Link></nav></div></header>
+    {children}
+    <footer className="foot"><div><Link className="brand" href="/">{siteName}</Link><nav aria-label="関連情報"><Link href="/compare/nisa">口座を比較</Link><Link href="/articles">記事一覧</Link><Link href="/shindan">診断一覧</Link><Link href="/about">サイト概要</Link><Link href="/disclosure">広告と比較の基準</Link><Link href="/privacy">プライバシー</Link></nav></div></footer>
+  </body></html>;
 }

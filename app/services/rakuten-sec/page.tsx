@@ -1,15 +1,10 @@
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta("楽天証券の口座の特徴", "楽天証券の口座の特徴。口座選びの条件や判断材料を確認できます。", "/services/rakuten-sec");
+
 export default function RakutenSecPage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="/" className="min-w-0">
-            <p className="truncate text-sm font-bold tracking-wide text-blue-700">
-              NISA向け証券口座診断
-            </p>
-          </a>
-        </div>
-      </header>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">

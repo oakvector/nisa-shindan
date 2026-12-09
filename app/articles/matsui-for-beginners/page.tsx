@@ -1,9 +1,10 @@
+import Link from "next/link";
 import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "松井証券は初心者向きか？ | NISA向け証券口座診断",
+  title: "松井証券は初心者向きか？",
   description:
     "松井証券が初心者向きと言われる理由と、どんな人に向いているかを整理した記事です。始めやすさ、シンプルさ、安心感を重視する人向けの特徴がわかります。",
   alternates: {
@@ -74,30 +75,6 @@ export default function MatsuiForBeginnersPage() {
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="/" className="min-w-0">
-            <p className="truncate text-sm font-bold tracking-wide text-blue-700">
-              NISA向け証券口座診断
-            </p>
-          </a>
-
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="/shindan" className="transition hover:text-slate-900">
-              診断一覧
-            </a>
-            <a href="/articles" className="transition hover:text-slate-900">
-              記事一覧
-            </a>
-            <a href="/how-it-works" className="transition hover:text-slate-900">
-              使い方
-            </a>
-            <a href="/about" className="transition hover:text-slate-900">
-              About
-            </a>
-          </nav>
-        </div>
-      </header>
 
       <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <Breadcrumbs items={breadcrumbs} />
@@ -206,37 +183,7 @@ export default function MatsuiForBeginnersPage() {
 
 <RelatedArticles heading="初心者向けであわせて読みたい記事" articles={relatedArticles} />
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="mb-4">
-            <p className="text-sm font-semibold text-slate-900">
-              NISA向け証券口座診断
-            </p>
-            <p className="mt-1 text-sm text-slate-500">
-              比較と診断で、証券口座選びをわかりやすく。
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 text-sm text-slate-600">
-            <a href="/about" className="hover:text-slate-900 hover:underline">
-              About
-            </a>
-            <a href="/privacy" className="hover:text-slate-900 hover:underline">
-              Privacy
-            </a>
-            <a href="/disclosure" className="hover:text-slate-900 hover:underline">
-              Disclosure
-            </a>
-            <a href="/how-it-works" className="hover:text-slate-900 hover:underline">
-              How it works
-            </a>
-          </div>
-
-          <p className="mt-6 text-xs text-slate-400">
-            © 2026 NISA向け証券口座診断
-          </p>
-        </div>
-      </footer>
+      <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
     </main>
   );
 }

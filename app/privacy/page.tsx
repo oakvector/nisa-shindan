@@ -1,3 +1,7 @@
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta("プライバシーポリシー", "プライバシーポリシー。口座選びの条件や判断材料を確認できます。", "/privacy");
+
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-white px-6 py-16 text-gray-900">

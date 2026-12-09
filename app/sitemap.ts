@@ -5,6 +5,11 @@ const siteUrl = "https://nisa-shindan.vercel.app";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/compare/nisa",
+    "/compare/stocks",
+    "/compare/fx",
+    "/services/gmo-click",
+    "/services/gmo-fxneo",
     "/about",
     "/how-it-works",
     "/privacy",
@@ -29,11 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/musmart-sec",
   ];
 
-  const now = new Date();
 
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: now,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route === "/shindan" || route === "/articles" ? 0.9 : 0.7,
   }));

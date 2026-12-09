@@ -1,3 +1,9 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "診断結果", robots: { index: false, follow: true } };
+
 type ResultPageProps = {
   searchParams: Promise<{
     startMood?: string;
@@ -11,7 +17,6 @@ type ResultPageProps = {
 type BrokerResult = {
   name: string;
   slug: string;
-  officialUrl: string;
   score: number;
   reason: string;
   strengths: string[];
@@ -73,6 +78,17 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
   const featureFeeling = params.featureFeeling ?? "";
   const oneYearLater = params.oneYearLater ?? "";
 
+  const answerSummary = [
+    { label: "始めるときの気持ち", value: mapStartMood(startMood) },
+    { label: "最初に気になること", value: mapFirstCheck(firstCheck) },
+    { label: "続け方の理想", value: mapContinueStyle(continueStyle) },
+    { label: "機能が多いときの感じ方", value: mapFeatureFeeling(featureFeeling) },
+    { label: "1年後の理想", value: mapOneYearLater(oneYearLater) },
+  ];
+  if (answerSummary.some(answer => answer.value === "未選択")) {
+    redirect("/shindan/style");
+  }
+
   const styleScores: Record<StyleKey, number> = {
     easy_start: 0,
     reward_use: 0,
@@ -85,7 +101,6 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     {
       name: "SBI証券",
       slug: "sbi-sec",
-      officialUrl: "https://www.sbisec.co.jp/",
       score: 0,
       reason: "",
       strengths: ["総合力が高い", "クレカ積立と相性が良い", "商品ラインナップが広い"],
@@ -95,7 +110,6 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     {
       name: "楽天証券",
       slug: "rakuten-sec",
-      officialUrl: "https://www.rakuten-sec.co.jp/",
       score: 0,
       reason: "",
       strengths: ["ポイント活用しやすい", "NISAの始めやすさと相性が良い", "比較的なじみやすい"],
@@ -105,7 +119,6 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     {
       name: "マネックス証券",
       slug: "monex-sec",
-      officialUrl: "https://www.monex.co.jp/",
       score: 0,
       reason: "",
       strengths: ["米国株重視と相性が良い", "商品ラインナップを見たい人向け", "将来の拡張性を見やすい"],
@@ -115,7 +128,6 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     {
       name: "三菱UFJ eスマート証券",
       slug: "musmart-sec",
-      officialUrl: "https://kabu.com/",
       score: 0,
       reason: "",
       strengths: ["au / Ponta経済圏と相性が良い", "少額積立と相性が良い", "条件が合う人には候補化しやすい"],
@@ -125,7 +137,6 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     {
       name: "松井証券",
       slug: "matsui-sec",
-      officialUrl: "https://www.matsui.co.jp/",
       score: 0,
       reason: "",
       strengths: ["初心者向け", "シンプルに使いやすい", "サポート重視と相性が良い"],
@@ -320,37 +331,8 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
   const sortedResults = [...brokers].sort((a, b) => b.score - a.score).slice(0, 3);
 
-  const answerSummary = [
-    { label: "始めるときの気持ち", value: mapStartMood(startMood) },
-    { label: "最初に気になること", value: mapFirstCheck(firstCheck) },
-    { label: "続け方の理想", value: mapContinueStyle(continueStyle) },
-    { label: "機能が多いときの感じ方", value: mapFeatureFeeling(featureFeeling) },
-    { label: "1年後の理想", value: mapOneYearLater(oneYearLater) },
-  ];
-
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="/" className="min-w-0">
-            <p className="truncate text-sm font-bold tracking-wide text-blue-700">
-              NISA向け証券口座診断
-            </p>
-          </a>
-
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="/shindan" className="transition hover:text-slate-900">
-              診断一覧
-            </a>
-            <a href="/how-it-works" className="transition hover:text-slate-900">
-              使い方
-            </a>
-            <a href="/about" className="transition hover:text-slate-900">
-              About
-            </a>
-          </nav>
-        </div>
-      </header>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10">
@@ -478,14 +460,12 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
                     詳細を見る
                   </a>
 
-                  <a
-                    href={item.officialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/compare/nisa"
                     className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center font-medium text-slate-700 transition hover:bg-slate-100"
                   >
-                    公式サイトを見る
-                  </a>
+                    積立の条件を比較する
+                  </Link>
                 </div>
               </section>
             ))}
@@ -507,37 +487,6 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="mb-4">
-            <p className="text-sm font-semibold text-slate-900">
-              NISA向け証券口座診断
-            </p>
-            <p className="mt-1 text-sm text-slate-500">
-              比較と診断で、証券口座選びをわかりやすく。
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 text-sm text-slate-600">
-            <a href="/about" className="hover:text-slate-900 hover:underline">
-              About
-            </a>
-            <a href="/privacy" className="hover:text-slate-900 hover:underline">
-              Privacy
-            </a>
-            <a href="/disclosure" className="hover:text-slate-900 hover:underline">
-              Disclosure
-            </a>
-            <a href="/how-it-works" className="hover:text-slate-900 hover:underline">
-              How it works
-            </a>
-          </div>
-
-          <p className="mt-6 text-xs text-slate-400">
-            © 2026 NISA向け証券口座診断
-          </p>
-        </div>
-      </footer>
     </main>
   );
 }
