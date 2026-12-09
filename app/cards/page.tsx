@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GuideBubble from "@/components/GuideBubble";
 import { cardBrokers, cards } from "@/data/cards";
 import { pageMeta } from "@/lib/seo";
 
@@ -8,7 +9,7 @@ export default function CardsPage() {
   return <main className="editorial sectionPage cardPage">
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ カード比較</nav>
     <h1>NISAのクレカ積立、<br/>どのカードが使える？</h1>
-    <p className="intro">まずは使いたい証券会社を選んでみよう。年会費と、普段の買い物がいくらなら積立ポイントが付くかを比べられます。</p>
+    <GuideBubble>もう証券口座を持っている？　会社名をタップすると使えるカードに移動できるよ。年会費と、積立以外にいくら買い物するとポイントが付くかを見てね。</GuideBubble>
     <nav className="brokerJumps" aria-label="証券会社からカードを探す">{cardBrokers.map(broker =>
       <a key={broker.slug} href={"#" + broker.slug}>{broker.name}</a>)}</nav>
     {cardBrokers.map(broker => <section className="cardGroup" key={broker.slug} id={broker.slug}>

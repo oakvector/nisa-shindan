@@ -214,3 +214,66 @@ body {
 .cardActions { margin-top: auto; padding-top: 6px; font-size: 14px; }
 .cardActions .detailsLink { text-decoration: none; }
 .cardPage > .note { margin-top: 18px; }
+
+/* The wallet in the header also accompanies short explanations in the guides. */
+.guideBubble { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+.guideFace {
+  display: block; position: relative; flex: 0 0 64px; width: 64px; height: 64px;
+  border: 2px solid #e0d5ee; border-radius: 50%; overflow: hidden; background: #e9e3fa;
+}
+.guideFace img { position: absolute; top: -2%; left: -30%; width: 155%; max-width: none; height: auto; }
+.guideBubble p, .hero .heroSpeech {
+  position: relative; margin: 0; padding: 12px 17px; background: #f4effb;
+  border: 1px solid #dfd3ed; border-radius: 17px; color: #48365a; line-height: 1.8; font-weight: 650;
+}
+.guideBubble p { max-width: 48em; }
+.guideBubble p::before, .heroSpeech::after {
+  content: ""; position: absolute; top: calc(50% - 5px); width: 10px; height: 10px;
+  border-left: 1px solid #dfd3ed; border-bottom: 1px solid #dfd3ed; background: inherit;
+}
+.guideBubble p::before { left: -6px; transform: rotate(45deg); }
+.hero .heroSpeech { display: table; margin: 12px 0 18px; background: #fffaf1; font-size: clamp(14px, 1.6vw, 19px); }
+.heroSpeech::after { right: -6px; transform: rotate(225deg); }
+.chooseCard, .backChoices { display: flex; gap: 8px 22px; flex-wrap: wrap; }
+.chooseCard a, .backChoices a, .quickFacts a { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+.amountPresets { display: flex; flex-wrap: wrap; gap: 8px; }
+.amountPresets button { min-height: 40px; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); background: white; color: var(--violet); cursor: pointer; font-weight: 700; }
+.amountPresets button[aria-pressed=true] { background: #ede7fa; border-color: var(--violet); }
+.estimate small { display: block; margin-top: 3px; }
+.candidates p.resultReason { font-weight: 700; color: var(--ink); margin: 4px 0 2px; }
+.pairSection { scroll-margin-top: 16px; }
+.pairTable { width: 100%; table-layout: fixed; text-align: left; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; }
+.pairTable thead th { background: #efe9fa; padding: 14px; }
+.pairTable thead th + th { background: #e6f2eb; }
+.pairTable label { display: grid; gap: 4px; font-size: 13px; }
+.pairTable select { width: 100%; min-width: 0; border: 1px solid #9c93aa; background: white; border-radius: 8px; min-height: 44px; font-size: 16px; padding: 4px 6px; }
+.pairTable tbody th { background: #f6f4f7; color: #574e61; font-size: 13px; padding: 5px 14px; }
+.pairTable td { padding: 10px 14px; vertical-align: top; overflow-wrap: anywhere; }
+.pairTable td + td { border-left: 1px solid var(--line); }
+.pairTable tfoot td { border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+.accountPage { max-width: 920px; }
+.accountHeading p { color: var(--muted); margin: 7px 0; }
+.quickFacts { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr; gap: 12px; margin: 20px 0; }
+.quickFacts > div { background: #ecf6ee; padding: 14px 18px; border-radius: 14px; }
+.quickFacts > div + div { background: #f2eef9; }
+.quickFacts h2 { margin: 0 0 4px; font-size: 14px; }
+.quickFacts p { font-size: 17px; font-weight: 750; }
+.quickFacts a { font-size: 14px; }
+.workedExample { border: 1px solid #ecdbb6; background: #fff7e7; padding: clamp(16px, 3vw, 28px); border-radius: 18px; margin: 22px 0; }
+.workedExample h2 { font-size: clamp(19px, 2.4vw, 26px); margin: 0 0 8px; }
+.workedExample p { line-height: 1.9; }
+.accountPage .facts { margin-top: 10px; }
+.backChoices { margin-top: 18px; }
+@media (max-width: 650px) {
+  .guideBubble { gap: 9px; align-items: flex-start; }
+  .guideFace { flex-basis: 45px; width: 45px; height: 45px; }
+  .guideBubble p { font-size: 14px; padding: 10px 12px; }
+  .guideBubble p::before { top: 16px; }
+  .hero .heroSpeech { padding: 7px 10px; margin: 9px 0 12px; font-size: 13px; }
+  .quickFacts { grid-template-columns: 1fr; gap: 8px; }
+  .pairTable td, .pairTable thead th { padding: 9px; }
+  .pairTable td { font-size: 14px; }
+}
+.heroPaths { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
+.heroPaths a + a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; font-weight: 750; color: var(--violet); font-size: 14px; }
+@media (max-width: 650px) { .heroPaths a + a { min-height: 32px; font-size: 12px; } }

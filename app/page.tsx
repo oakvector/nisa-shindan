@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import CompareTool from "@/components/CompareTool";
+import BrokerPair from "@/components/BrokerPair";
 import TopicNav from "@/components/TopicNav";
 import { pageMeta, origin, siteName } from "@/lib/seo";
 
@@ -12,12 +13,13 @@ export default function Home() {
     <section className="hero">
       <div className="heroCopy">
         <h1>はじめての口座、<br/><span>どう選ぶ？</span></h1>
-        <p>手持ちのカードや毎月の積立額から、<br/>自分に合う証券口座を見つけよう。</p>
-        <a className="heroLink" href="#compare">条件を選んでみる <span aria-hidden="true">↓</span></a>
+        <p className="heroSpeech">財布にどんなカードがある？<br/>そこから使える口座を探せるよ。</p>
+        <div className="heroPaths"><a className="heroLink" href="#compare">条件から探す ↓</a><a href="#broker-pair">2社を見比べる ↓</a></div>
       </div>
       <Image src="/wallet-guide.webp" alt="" width={960} height={640} sizes="(max-width: 650px) 44vw, 48vw" priority />
     </section>
     <div id="compare"><TopicNav selected="nisa"/></div><CompareTool topic="nisa"/>
+    <BrokerPair/>
     <section className="reading"><h2>口座選びのヒント</h2>
     <div className="readingGrid"><Link href="/articles/credit-card-tsumitate">クレカ積立の還元条件を読む →</Link><Link href="/compare/stocks">1株と100株の買付代金を比べる →</Link><Link href="/compare/fx">為替が1円動いたときの損失を知る →</Link></div></section>
   </main>;

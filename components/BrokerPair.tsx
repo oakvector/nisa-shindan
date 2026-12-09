@@ -1,0 +1,33 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { cardBrokers, cards } from "@/data/cards";
+
+type Broker = (typeof cardBrokers)[number];
+const rows: { label: string; value: (broker: Broker) => string }[] = [
+  { label: "対象カードの例", value: b => cards.filter(c => c.broker === b.slug).map(c => c.name).join("、") },
+  { label: "毎月の設定額", value: b => (b.minimum === 1000 ? "原則" : "") + b.minimum.toLocaleString("ja-JP") + "円〜10万円" },
+  { label: "貯まるポイント", value: b => b.points },
+  { label: "還元条件で見るところ", value: b => b.condition },
+];
+
+export default function BrokerPair() {
+  const [left, setLeft] = useState<Broker>(cardBrokers[0]);
+  const [right, setRight] = useState<Broker>(cardBrokers[1]);
+  return <section className="reading pairSection" id="broker-pair">
+    <h2>気になる2社を見比べる</h2>
+    <p>口座名を選ぶと、同じ条件で横に並べて読めます。</p>
+    <table className="pairTable"><caption className="sr-only">証券口座2社のクレカ積立比較</caption>
+      <thead><tr>{[left, right].map((broker, i) => <th scope="col" key={i}>
+        <label>{i === 0 ? "左の口座" : "右の口座"}<select value={broker.slug} onChange={event => {
+          const next = cardBrokers.find(b => b.slug === event.target.value);
+          if (next) (i === 0 ? setLeft : setRight)(next);
+        }}>{cardBrokers.map(b => <option key={b.slug} value={b.slug} disabled={b.slug === (i === 0 ? right : left).slug}>{b.name}</option>)}</select></label>
+      </th>)}</tr></thead>
+      {rows.map(row => <tbody key={row.label}><tr><th scope="rowgroup" colSpan={2}>{row.label}</th></tr>
+        <tr><td>{row.value(left)}</td><td>{row.value(right)}</td></tr></tbody>)}
+      <tfoot><tr>{[left,right].map(b => <td key={b.slug}><Link href={"/services/" + b.slug} aria-label={b.name + "の特徴を読む"}>口座の特徴を読む →</Link></td>)}</tr></tfoot>
+    </table>
+  </section>;
+}

@@ -1,9 +1,9 @@
 export const cardBrokers = [
-  { slug: "sbi-sec", name: "SBI証券", minimum: 100 },
-  { slug: "rakuten-sec", name: "楽天証券", minimum: 100 },
-  { slug: "matsui-sec", name: "松井証券", minimum: 100 },
-  { slug: "musmart-sec", name: "三菱UFJ eスマート証券", minimum: 100 },
-  { slug: "monex-sec", name: "マネックス証券", minimum: 1000 },
+  { slug: "sbi-sec", points: "Vポイント", condition: "三井住友カード（NL）は入会年数と前年の対象利用額", name: "SBI証券", minimum: 100 },
+  { slug: "rakuten-sec", points: "楽天ポイント", condition: "積み立てる投信の代行手数料とカードの種類", name: "楽天証券", minimum: 100 },
+  { slug: "matsui-sec", points: "J-POINT", condition: "JCBの券種と積立以外の月間ショッピング額", name: "松井証券", minimum: 100 },
+  { slug: "musmart-sec", points: "グローバルポイント／Pontaポイント", condition: "発行会社と券種。au PAYの通常カードは200円で1ポイント", name: "三菱UFJ eスマート証券", minimum: 100 },
+  { slug: "monex-sec", points: "dポイント／マネックスポイント", condition: "カードと積立額。マネックスカードは普段の買い物額も影響", name: "マネックス証券", minimum: 1000 },
 ] as const;
 
 type Card = {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CompareTool from "@/components/CompareTool";
+import BrokerPair from "@/components/BrokerPair";
 import TopicNav from "@/components/TopicNav";
 import { topics, type Topic } from "@/data/accounts";
 import { origin, pageMeta } from "@/lib/seo";
@@ -35,7 +36,7 @@ export default async function Page({ params }: PageProps<"/compare/[topic]">) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(crumb)}}/>
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ {topic.label}</nav>
     <h1>{topic.title}</h1><p className="intro">{topic.description}</p>
-    <TopicNav selected={key}/><CompareTool topic={key}/>
+    <TopicNav selected={key}/><CompareTool topic={key}/>{key === "nisa" && <BrokerPair/>}
     <section className="reading"><h2>{guide.heading}</h2><p>{guide.text}</p><Link href={guide.href}>{guide.link} →</Link></section>
   </main>;
 }
