@@ -35,6 +35,8 @@ body {
 }
 .mast, .foot { background: white; padding-inline: clamp(16px, 4vw, 60px); }
 .mast { border-bottom: 1px solid var(--line); }
+.siteAdNotice { max-width: var(--content); margin: 0 auto; padding-bottom: 8px; font-size: 13px; }
+.siteAdNotice a { text-decoration: underline; }
 .mast > div, .foot > div {
   max-width: var(--content);
   margin: auto;
