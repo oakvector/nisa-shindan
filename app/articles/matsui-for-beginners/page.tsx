@@ -1,178 +1,41 @@
-import OfferLink from "@/components/OfferLink";
-import GuideBubble from "@/components/GuideBubble";
 import Link from "next/link";
-import RelatedArticles from "@/components/RelatedArticles";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import GuideBubble from "@/components/GuideBubble";
+import OfferLink from "@/components/OfferLink";
+import BrokerPair from "@/components/BrokerPair";
+import { NisaComparison } from "@/components/NisaComparison";
+import { cardBrokers } from "@/data/cards";
+import { initialConditions, project, formatRange } from "@/lib/rewards";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("松井証券は初心者向きか？", "松井証券が初心者向きと言われる理由と、どんな人に向いているかを整理した記事です。始めやすさ、シンプルさ、安心感を重視する人向けの特徴がわかります。", "/articles/matsui-for-beginners");
+const title = "松井証券のJCB積立は自分に合う？ 年間ポイントと1株取引の確認ガイド";
+export const metadata = pageMeta(title, "JCB カード S・Wの対象条件、月間ショッピング額による積立ポイントの差、国内株を1株から買いたい場合の選び方を確認できます。", "/articles/matsui-for-beginners");
 
 export default function MatsuiForBeginnersPage() {
-  const merits = [
-    {
-      title: "1. シンプルで始めやすい",
-      text: "初心者が最初につまずきやすいのは、機能が多すぎて何を見ればいいか分からなくなることです。松井証券は、まず始めやすさや分かりやすさを重視したい人に向きやすい候補です。",
-    },
-    {
-      title: "2. 『とりあえず始める』のハードルを下げやすい",
-      text: "最初から完璧な口座を選ぼうとすると、比較疲れで止まりやすくなります。松井証券のようなシンプル寄りの候補は、まず始めるハードルを下げたい人に相性が良いです。",
-    },
-    {
-      title: "3. サポートや安心感を重視する人と相性がいい",
-      text: "初心者のうちは、困ったときに分かりやすい案内やサポートがあるだけでも続けやすさが変わります。『難しすぎるのは不安』という人には特に向いています。",
-    },
-  ];
-
-  const cautionPoints = [
-    {
-      title: "商品ラインナップを最優先する人",
-      text: "最初から幅広い商品や将来の広がりを強く重視する人は、SBI証券やマネックス証券なども比較した方が納得しやすいです。",
-    },
-    {
-      title: "ポイント還元を最優先する人",
-      text: "クレカ積立やポイント活用を強く重視する人は、楽天証券やSBI証券、三菱UFJ eスマート証券も候補に入ります。",
-    },
-    {
-      title: "『無難さ』より『お得さ』が大事な人",
-      text: "松井証券は、どちらかといえばシンプルさや始めやすさ寄りです。お得さを一番の軸にするなら、別の候補の方が合うことがあります。",
-    },
-  ];
-
-    const relatedArticles = [
-    {
-      title: "NISA初心者に向いている証券口座の選び方",
-      description:
-        "初心者が見落としやすいポイントを整理しながら、証券口座選びの考え方をまとめた記事です。",
-      href: "/articles/nisa-beginner-choice",
-      tag: "選び方ガイド",
-    },
-    {
-      title: "楽天証券はどんな人に向いている？",
-      description:
-        "楽天証券が向いている人の特徴や、他社も比較した方がよいケースを整理した記事です。",
-      href: "/articles/rakuten-for-who",
-      tag: "単独理解",
-    },
-    {
-      title: "SBI証券はどんな人に向いている？",
-      description:
-        "SBI証券が向いている人の特徴や、他社も比較した方がよいケースを整理した記事です。",
-      href: "/articles/sbi-for-who",
-      tag: "単独理解",
-    },
-  ];
-
-  const breadcrumbs = [
-  { label: "ホーム", href: "/" },
-  { label: "記事一覧", href: "/articles" },
-  { label: "松井証券は初心者向きか？" },
-];
-
-  return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-
-      <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-        <Breadcrumbs items={breadcrumbs} />
-        <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8 md:p-10">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-blue-700">
-            単独理解記事
-          </p>
-
-          <h1 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl">
-            松井証券は初心者向きか？
-          </h1>
-          <GuideBubble question="JCBのロゴがあるから松井証券で積み立てられる？">カード名と発行会社を見てみよう。松井証券の積立に使えるのは、JCBが発行する対象のオリジナルシリーズだよ。</GuideBubble>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <p className="mb-3 text-sm font-semibold text-slate-950">
-              先に結論
-            </p>
-            <ul className="space-y-2 text-sm leading-7 text-slate-600 sm:text-base">
-              <li>・ むずかしすぎる口座は避けたい人には、松井証券は候補に入りやすいです。</li>
-              <li>・ シンプルさ、始めやすさ、安心感を重視する人と相性が良いです。</li>
-              <li>・ 一方で、ポイント還元や商品数を最優先する人は、他社も比較した方が納得しやすいです。</li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="mt-8 grid gap-6 lg:grid-cols-3">
-          {merits.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8"
-            >
-              <h2 className="mb-4 text-2xl font-bold text-slate-950">
-                {item.title}
-              </h2>
-              <p className="text-sm leading-7 text-slate-600 sm:text-base">
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </section>
-
-        <section className="mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-          <p className="mb-2 text-sm font-semibold text-blue-700">注意したい点</p>
-          <h2 className="mb-5 text-2xl font-bold text-slate-950">
-            こんな人は他社も比較した方がいいです
-          </h2>
-
-          <div className="grid gap-4 lg:grid-cols-3">
-            {cautionPoints.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
-              >
-                <h3 className="mb-2 font-semibold text-slate-950">{item.title}</h3>
-                <p className="text-sm leading-6 text-slate-600">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-          <p className="mb-2 text-sm font-semibold text-blue-700">迷う人向け</p>
-          <h2 className="mb-4 text-2xl font-bold text-slate-950">
-            松井証券が合うか迷うなら、診断で整理するのがおすすめです
-          </h2>
-          <p className="mb-6 text-sm leading-7 text-slate-600 sm:text-base">
-            松井証券が向くのは、主に「始めやすさ」「分かりやすさ」「安心感」を重視する人です。
-            逆に、お得さ重視なのか、将来の広がり重視なのかで候補は変わります。
-            自分に合う選び方がまだはっきりしていないなら、先に診断で整理した方が判断しやすいです。
-          </p>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href="/shindan/style"
-              className="rounded-xl bg-slate-950 px-6 py-3 text-center font-medium text-white transition hover:opacity-90"
-            >
-              証券口座選び診断をやってみる
-            </a>
-            <a
-              href="/shindan/failure-safe"
-              className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center font-medium text-slate-700 transition hover:bg-slate-100"
-            >
-              申込み前の準備診断へ
-            </a>
-          </div>
-        </section>
-
-        <section className="mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-          <p className="mb-2 text-sm font-semibold text-blue-700">注意</p>
-          <h2 className="mb-4 text-2xl font-bold text-slate-950">
-            最後は公式サイトで確認してください
-          </h2>
-          <p className="text-sm leading-7 text-slate-600 sm:text-base">
-            本記事は一般的な比較の整理を目的としています。
-            実際の条件、取扱商品、キャンペーン、サポート内容などは変わることがあるため、
-            最終的には必ず各公式サイトをご確認ください。
-          </p>
-        </section>
-      </article>
-
-<RelatedArticles heading="初心者向けであわせて読みたい記事" articles={relatedArticles} />
-
-      <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
-    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="matsui-sec" placement="article"/> </section>
-    </main>
-  );
+  const matsui = cardBrokers.find(b => b.slug === "matsui-sec")!;
+  const candidates = [matsui, ...cardBrokers.filter(b => b !== matsui)];
+  const example = (spend: string) => formatRange(project("jcb-w",matsui.minimum,{...initialConditions, amount:"10000", monthlySpend:spend})!.annual);
+  return <main className="editorial sectionPage">
+    <Breadcrumbs items={[{label:"ホーム",href:"/"},{label:"記事一覧",href:"/articles"},{label:"松井証券のJCB積立"}]}/>
+    <h1>{title}</h1>
+    <p className="intro">松井証券で投資信託を積み立てたいときは、カードの発行元と、積立以外の買い物額を確認しましょう。</p>
+    <section className="reading"><h2>手持ちのカードと買い方で確認する3項目</h2>
+      <dl className="facts">
+        <div><dt>カードは対象？</dt><dd>口座と同じ名義で、JCBが発行する対象のJCBオリジナルシリーズを使います。JCBのロゴだけでは判別できません。<a href="https://support.matsui.co.jp/faq/show/51465">対象券種の一覧 ↗</a></dd></div>
+        <div><dt>月1万円なら何ポイント？</dt><dd>JCB カード S・Wで毎月同額を12回積み立てる例では、対象ショッピングが毎月5万円未満なら年{example("49999")}、毎月5万円以上なら年{example("50000")} J-POINTです。<a href="#point-simulator">自分の金額で試算する ↓</a></dd></div>
+        <div><dt>国内株も1株から買いたい？</dt><dd>松井証券では国内の単元未満株を新規に1株から買うことはできません。すでに持っている単元未満株には売却や単元までの買増しの手続きがあります。<Link href="/compare/stocks">1株購入に対応する口座を見る →</Link></dd></div>
+      </dl>
+    </section>
+    <GuideBubble question="積立に月5万円使えば、ポイントの条件を満たす？">JCB カード S・Wの5万円は、積立以外の対象ショッピングで数えるよ。条件を満たす月も、ポイントは積立額200円ごとに付くよ。</GuideBubble>
+    <NisaComparison slug="matsui-sec"/>
+    <section className="reading serviceLinks"><h2>口座を選ぶ前に</h2>
+      <p>投資信託には信託報酬などの費用があり、元本割れのおそれがあります。対象カード、積み立てたい投信、取引にかかる費用を確認してから判断しましょう。</p>
+      <div className="resultLinks"><OfferLink slug="matsui-sec" placement="article"/><Link href="/services/matsui-sec">口座の特徴・開設手順を確認する →</Link></div>
+      <details className="simOptions"><summary>松井証券とほかの1社を同じ月額で比較する</summary><BrokerPair candidates={candidates}/></details>
+    </section>
+    <section className="reading"><h2>取引条件の出典</h2><p>確認日 <time dateTime="2026-12-11">2026年12月11日</time></p>
+      <ul className="sources"><li><a href="https://www.matsui.co.jp/fund/card-investments/rule/">松井証券のクレカ積立取引ルール</a></li><li><a href="https://www.jcb.co.jp/usage/card-tsumitate/index.html">JCBの積立ポイントの付与条件</a></li><li><a href="https://www.matsui.co.jp/stock/domestic/tangen/">松井証券の単元未満株の取引ルール</a></li></ul>
+      <Link href="/shindan/style">カードと積立額で口座選び診断へ →</Link>
+    </section>
+  </main>;
 }

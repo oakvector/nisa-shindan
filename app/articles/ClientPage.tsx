@@ -58,9 +58,9 @@ export default function ArticlesPage() {
       tag: "単独理解",
     },
     {
-      title: "松井証券は初心者向きか？",
+      title: "松井証券のJCB積立と1株取引の条件",
       description:
-        "松井証券が初心者向きと言われる理由と、他社も比較した方がよい人を整理した記事です。",
+        "JCBの対象券種と月間利用額を確認し、自分の積立額で年間ポイントを試算できます。",
       href: "/articles/matsui-for-beginners",
       tag: "単独理解",
     },

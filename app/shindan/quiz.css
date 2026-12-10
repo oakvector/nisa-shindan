@@ -88,3 +88,5 @@
 
 .quizCardSelect {display:grid;gap:5px;font-weight:700}
 .quizCardSelect select {width:100%;min-height:46px;border:1px solid var(--edge);border-radius:10px;background:white;padding:8px;color:var(--ink)}
+
+.resultItem details > summary { cursor: pointer; padding-block: 12px; font-weight: 700; }

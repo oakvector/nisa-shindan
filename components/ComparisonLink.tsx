@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { saveConditions } from "./useConditions";
 import type { Conditions } from "@/lib/rewards";
 
-export default function ComparisonLink({input, children, className}: {input:Conditions; children:ReactNode; className?:string}) {
-  return <Link href="/compare/nisa#point-simulator" className={className} onClick={()=>saveConditions(input)}>{children}</Link>;
+export default function ComparisonLink({input, children, className, href = "/compare/nisa#point-simulator", placement}: {
+  input: Partial<Conditions>; children: ReactNode; className?: string; href?: string; placement?: string;
+}) {
+  return <Link href={href} data-placement={placement} className={className} onClick={()=>saveConditions(input)}>{children}</Link>;
 }
