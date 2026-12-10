@@ -84,7 +84,7 @@ body {
 .hero h1 span::after { content: ""; z-index: -1; position: absolute; left: -1%; right: -2%; bottom: 3%; height: 20%; background: #ffdc86; border-radius: 12px; transform: rotate(-2deg); }
 .hero p { margin: 15px 0 18px; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.8; }
 .hero img { width: 100%; height: clamp(225px, 26vw, 330px); object-fit: contain; mask-image: linear-gradient(to right, transparent, black 9%, black 96%, transparent); }
-.heroLink, .action, .creative a, .detailsLink {
+.heroLink, .action, .detailsLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,7 +96,7 @@ body {
   font-weight: 750;
   text-decoration: none;
 }
-.heroLink, .action, .creative a { background: #3d3059; color: white; }
+.heroLink, .action { background: #3d3059; color: white; }
 .heroLink:hover, .action:hover { background: #58437e; }
 #compare { scroll-margin-top: 12px; }
 .topicnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
@@ -170,7 +170,6 @@ body {
 .facts dt, .facts dd { padding: 16px 20px; }
 .facts dt { font-weight: 750; background: #f1ecfb; }
 .decision { background: #f6f2ff; }
-.creative { margin-top: 10px; }
 .sources { list-style: disc; padding-left: 22px; line-height: 1.9; margin-bottom: 24px; }
 .foot { border-top: 1px solid var(--line); }
 .foot > div { padding: 20px 0; }
@@ -376,7 +375,7 @@ body {
 .accountQuestions .guideChat { margin: 0; padding: 0 15px 9px; }
 .accountPage .workedExample .guideChat, .accountPage .decision .guideChat { margin: 12px 0; }
 .accountPage .decision { scroll-margin-top: 14px; }
-.accountPage .decision .action, .accountPage .decision .creative { margin-top: 10px; }
+.accountPage .decision .action { margin-top: 10px; }
 .accountPage .decision aside > strong { margin-top: 8px; display: block; }
 
 .termLink { color: #513977; text-decoration: underline dotted; text-underline-offset: 0.22em; }
@@ -431,12 +430,65 @@ body {
 .home .hero h1 {font-size:clamp(26px,3.8vw,55px)}
 .home .heroDialogue {padding-block:12px}
 .home .heroDialogue p {margin:0;font-size:clamp(15px,2vw,19px)}
-.heroDialogue small,.fiveTable small,.offerUnit small {display:block}
+.heroDialogue small,.fiveTable small {display:block}
 .diagnosisIntro {display:flex;align-items:center;gap:14px;background:#eff5e4;border-radius:20px;padding:16px 20px}
 .diagnosisIntro img {width:48px;height:48px;flex-shrink:0}
 .diagnosisIntro a,.workbench a:not(.officialAction):not(.detailsLink),.reading td a,.home>.note a,.serviceLinks a {color:var(--violet);text-decoration:underline;text-underline-offset:3px}
-.officialAction,.offerUnit {display:inline-block;margin:5px 0}
-.officialAction {background:#47335f;color:white!important;border-radius:13px;padding:10px 14px;font-weight:700;text-decoration:none!important}
+.offerUnit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  max-width: 100%;
+  margin-block: 5px;
+  vertical-align: middle;
+}
+.offerUnit > .offerDisclosure {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #f0eaf7;
+  color: #574364;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.offerUnit .creative { display: inline-flex; position: relative; max-width: 100%; }
+.creative > img[width="1"][height="1"] { position: absolute; pointer-events: none; }
+a.officialAction { margin-block: 5px; }
+.offerUnit > a.officialAction { margin-block: 0; }
+/* Keep the issued text link and the regular CTA legible under every page's link styles. */
+:is(a.officialAction, .offerUnit .creative > a:not(:has(img))):any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 15px;
+  border-radius: 13px;
+  background: #59418a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-decoration: none;
+  vertical-align: middle;
+}
+:is(a.officialAction, .offerUnit .creative > a:not(:has(img)))::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+@media (hover: hover) {
+  :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):hover { background: #483372; }
+}
+:is(a.officialAction, .offerUnit .creative > a:not(:has(img))):active { background: #382756; }
+.fiveTable td[data-placement="comparison_table"] > a:first-child { display: block; width: fit-content; }
 .fiveTable {width:100%;border-collapse:collapse;text-align:left;line-height:1.65}
 .fiveTable th,.fiveTable td {vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
 .fiveTable thead {background:#f1ecfa}

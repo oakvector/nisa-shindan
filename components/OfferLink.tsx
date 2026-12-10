@@ -10,7 +10,7 @@ export default function OfferLink({ slug, placement }: { slug: string; placement
   if (!offer) return null;
   const ad = offer.ad;
   if (ad?.placements.includes(placement)) return <span className="offerUnit" data-service={slug} data-placement={placement} data-program={ad.program} data-kind="affiliate">
-    <small>広告（PR）</small>{ad.html ? <span className="creative" dangerouslySetInnerHTML={{ __html: ad.html }} /> : <a className="officialAction" href={ad.url} rel="sponsored nofollow">{offer.name}の条件を確認 ↗</a>}
+    <small className="offerDisclosure">広告（PR）</small>{ad.html ? <span className="creative" dangerouslySetInnerHTML={{ __html: ad.html }} /> : <a className="officialAction" href={ad.url} rel="sponsored nofollow">{offer.name}の条件を確認</a>}
   </span>;
-  return <a className="officialAction" data-service={slug} data-placement={placement} data-kind="official" href={offer.official}>{offer.name}{slug.startsWith("card-") ? "の入会条件を確認" : "で条件を確認"}（公式）↗</a>;
+  return <a className="officialAction" data-service={slug} data-placement={placement} data-kind="official" href={offer.official}>{offer.name}{slug.startsWith("card-") ? "の入会条件を確認" : "で条件を確認"}（公式）</a>;
 }
