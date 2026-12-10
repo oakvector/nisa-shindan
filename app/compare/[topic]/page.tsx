@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CompareTool from "@/components/CompareTool";
+import FxComparison from "@/components/FxComparison";
 import GlossaryText from "@/components/GlossaryText";
 import { NisaComparison, BrokerTable } from "@/components/NisaComparison";
 import BrokerPair from "@/components/BrokerPair";
@@ -38,8 +39,11 @@ export default async function Page({ params }: PageProps<"/compare/[topic]">) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(crumb)}}/>
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ {topic.label}</nav>
     <h1>{topic.title}</h1><p className="intro">{topic.description}</p>
-    <TopicNav selected={key}/>{key === "nisa" ? <><NisaComparison/><BrokerTable/><BrokerPair/></> : <CompareTool topic={key}/>}
+    <TopicNav selected={key}/>
+    {key === "fx" && <FxComparison/>}
+    {key === "nisa" ? <><NisaComparison/><BrokerTable/><BrokerPair/></> : <CompareTool topic={key}/>}
     {key === "nisa" && <section className="reading"><h2>試算の条件を詳しく調べる</h2><div className="readingGrid"><Link href="/articles/sbi-tsumitate-zero">SBI証券でポイントが付かないとき</Link><Link href="/articles/d-card-points">dカードで月5万・7万・10万円のポイントを計算</Link></div></section>}
     <section className="reading"><h2>{guide.heading}</h2><p><GlossaryText text={guide.text} /></p><Link href={guide.href}>{guide.link} →</Link>{key === "stocks" && <p><Link href="/shindan/one-share">1株デビュー診断で、自分の確認ポイントを知る →</Link></p>}</section>
+    {key === "fx" && <section className="reading"><h2>FX口座別の取引ガイド</h2><Link href="/services/fxtf">FXTF GX-FXの取引単位と建玉連動手数料を読む →</Link></section>}
   </main>;
 }

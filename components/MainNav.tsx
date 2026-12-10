@@ -19,7 +19,7 @@ function sectionFor(path: string) {
   if (path === "/shindan" || path === "/result" || path.startsWith("/shindan/")) return "/shindan";
   if (path.startsWith("/glossary/")) return "/glossary";
   if (path === "/services/gmo-click") return "/compare/stocks";
-  if (path === "/services/gmo-fxneo") return "/compare/fx";
+  if (["/services/gmo-fxneo", "/services/dmm-fx", "/services/fxtf"].includes(path)) return "/compare/fx";
   if (path === "/articles/credit-card-tsumitate") return "/cards";
   if (path.startsWith("/services/") || path.startsWith("/articles/")) return "/compare/nisa";
   return path;

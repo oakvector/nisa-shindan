@@ -106,7 +106,7 @@ export const accounts: Record<AccountKey, Account> = {
 export const topics = {
   nisa: { label: "NISAで積立", title: "NISAのクレカ積立をカード別に比較", description: "毎月の積立額と手持ちのカードから、掲載5社の対象カード・設定額・ポイント条件を比較できます。" },
   stocks: { label: "国内株を買う", title: "国内株の買い方を1株・100株で比較", description: "株価と株数から買付代金を試算し、プチ株と単元株の注文方法、約定タイミングの違いを確認できます。" },
-  fx: { label: "FXを調べる", title: "FXの取引単位と為替差損益を試算", description: "米ドル／円を買った場合の値動きと取引数量から為替差損益を試算。FXネオの取引単位と損失リスクを確認できます。" },
+  fx: { label: "FXを調べる", title: "FX口座を比較｜米ドル／円の取引単位と費用", description: "DMM FXとGMOクリック証券 FXネオで、1,000米ドルを取引する際の注文単位や費用を比較。米ドル買いの為替差損益も試算できます。" },
 } as const;
 export type Topic = keyof typeof topics;
 export const checkedDate = "2026-12-09";

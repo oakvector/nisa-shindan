@@ -490,6 +490,11 @@ a.officialAction { margin-block: 5px; }
 :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):active { background: #382756; }
 .fiveTable td[data-placement="comparison_table"] > a:first-child { display: block; width: fit-content; }
 .fiveTable {width:100%;border-collapse:collapse;text-align:left;line-height:1.65}
+.fxAccountGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 14px; margin-block: 16px; }
+.fxAccountGrid article { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #faf7ff; }
+.fxAccountGrid h3 { margin: 0; }
+.fxAccountGrid dt { margin-top: 12px; font-size: .88rem; color: var(--muted); }
+.fxAccountGrid dd { margin: 3px 0; font-weight: 600; }
 .fiveTable th,.fiveTable td {vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
 .fiveTable thead {background:#f1ecfa}
 .fiveTable small {font-weight:400;font-size:14px}

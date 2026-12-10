@@ -46,6 +46,6 @@ export default function CompareTool({ topic }: { topic: Topic }) {
       <label>1米ドルあたりの値動き（円）<input type="number" step="any" min="-100" max="100" value={move} onChange={e=>setMove(e.target.value)}/></label></div>
       <p aria-live="polite" className="estimate">{fxValid ? <>概算の為替差損益 <strong>{Number(move)>0?"+":""}{yen(Math.round(Number(units)*Number(move)))}</strong></> : "−100円から100円の範囲で値動きを入力してください。"}</p>
       <p className="note">この試算では、<Link className="termLink" href="/glossary/spread">スプレッド</Link>・<Link className="termLink" href="/glossary/swap">スワップポイント</Link>・<Link className="termLink" href="/glossary/slippage">スリッページ</Link>を除いています。為替の急変時には証拠金以上の損失も生じます。FXはNISAの対象外です。</p>
-      {fxValid && <><ResultView revision={[units,move].join("-")}><span>比較結果</span></ResultView><ul className="candidates resultCards"><Candidate id="fxneo" question="この損益だけ見れば取引できる？" note="試算は米ドルの値動きによる差額だよ。FXネオではスプレッドや証拠金も確認しよう。急変時には証拠金を超えて損をすることもあるよ。"/></ul></>}</>}
+      {fxValid && <ResultView revision={[units,move].join("-")}><a href="#fx-accounts">試算した数量の注文方法を比較する ↑</a></ResultView>}</>}
   </section></ComparisonTracking>;
 }
