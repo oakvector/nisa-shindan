@@ -1,4 +1,4 @@
-type EventName = "comparison_start" | "comparison_filter_change" | "comparison_result_view" | "diagnosis_start" | "diagnosis_complete" | "service_detail_click" | "affiliate_click" | "official_link_click" | "page_view";
+type EventName = "comparison_start" | "comparison_filter_change" | "comparison_result_view" | "diagnosis_start" | "diagnosis_refine" | "diagnosis_complete" | "service_detail_click" | "affiliate_click" | "official_link_click" | "page_view";
 export const measurementId = process.env.NEXT_PUBLIC_GA4_ID;
 export const canMeasure = /^G-[A-Z0-9]+$/.test(measurementId ?? "");
 declare global {

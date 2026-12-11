@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/glossary",
     ...terms.map(t => "/glossary/" + t.slug),
     "/compare/nisa",
+    "/compare/nisa/cash",
     "/compare/stocks",
     "/compare/fx",
     "/compare/crypto",

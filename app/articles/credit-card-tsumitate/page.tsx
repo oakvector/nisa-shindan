@@ -24,7 +24,7 @@ export default function Page() {
     <p>仮に1ポイントを1円で使い切れ、GOLD Uの年会費{gold.fee.toLocaleString("ja-JP")}円が満額かかるなら、積立の差から年会費を引くと年{(difference-gold.fee).toLocaleString("ja-JP")}円相当。月1万円では2枚の基本付与数は同じで、積立による上乗せだけでは年会費を補えません。年会費の優遇やポイントの使い道で結論は変わります。</p>
     <p><a href={cards.find(c=>c.id==="d-gold-u")!.official}>GOLD Uの年会費と優遇条件</a> ／ <Link href="/services/monex-sec">マネックス証券の口座条件</Link></p></section>
     <GuideBubble question="あと少し買い物すれば還元が増えるときは？">増えるポイントと、追加で払う買い物代を別々に見てみよう。普段の買い物だけで条件を満たせるかが出発点だよ。</GuideBubble>
-    <section className="reading"><h2>カードを持たずに始める場合</h2><p>NISAは税制上の制度で、クレジットカードは支払い方法のひとつです。カードを作る前に、希望の証券会社で現金決済の投信積立や口座への入金方法を確認できます。</p><Link href="/compare/nisa#broker-table">5社の最低積立額と詳細を見る →</Link></section>
+    <section className="reading"><h2>カードを持たずに始める場合</h2><p>NISAは税制上の制度で、クレジットカードは支払い方法のひとつです。カードを作る前に、希望の証券会社で現金決済の投信積立や口座への入金方法を確認できます。</p><Link href="/compare/nisa/cash">5社の現金積立と銀行引落を比べる →</Link></section>
     <p className="note">条件確認日　{reviewDate} ／ <Link href="/how-it-works">試算の根拠と対象範囲</Link></p>
     <p><Link href="/articles/d-card-points">dカードの積立額別シミュレーション</Link> ／ <Link href="/articles/sbi-tsumitate-zero">三井住友カード（NL）で付与が0になる条件</Link></p>
     <OfferLink slug="monex-sec" placement="article"/>

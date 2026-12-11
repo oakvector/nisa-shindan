@@ -20,6 +20,7 @@ function sectionFor(path: string) {
   if (path.startsWith("/glossary/")) return "/glossary";
   if (path === "/services/gmo-click") return "/compare/stocks";
   if (["/services/gmo-fxneo", "/services/dmm-fx", "/services/fxtf", "/services/jfx"].includes(path)) return "/compare/fx";
+  if (path === "/compare/nisa/cash") return "/compare/nisa";
   if (path === "/articles/credit-card-tsumitate") return "/cards";
   if (path.startsWith("/services/") || path.startsWith("/articles/")) return "/compare/nisa";
   return path;

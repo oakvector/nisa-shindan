@@ -541,3 +541,9 @@ a.officialAction { margin-block: 5px; }
 .pointTrack .pointSpread {background:repeating-linear-gradient(125deg,#ae98d1 0 3px,#e7ddf3 3px 6px)}
 .homeTable {margin:16px 0}.homeTable>summary {padding:12px;color:var(--violet);font-weight:700;cursor:pointer}
 @media(max-width:550px){.pointChart li {grid-template-columns:1fr}.pointChart li>strong {text-align:left}.pointChart li small {display:block}}
+
+.cashCards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 14px; }
+.cashCards article { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--paper); }
+.cashCards h3, .cashCards h4, .pairEstimate strong { font-weight: 750; }
+.pairEstimate { margin: 14px 0; }
+.pairEstimate p { font-size: .9rem; margin-block: 6px; }

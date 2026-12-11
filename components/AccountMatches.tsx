@@ -1,4 +1,7 @@
 "use client";
+import { measure } from "@/lib/measurement";
+import { saveConditions } from "./useConditions";
+import Link from "next/link";
 import { useState } from "react";
 import { cardBrokers, cards } from "@/data/cards";
 import { brokerTerms } from "@/data/brokerTerms";
@@ -21,6 +24,11 @@ export default function AccountMatches({answers}: {answers:Answers}) {
   const preferredCard = eligibleCards.find(c => pointUnits[c.id] === preferred);
   const input = diagnosisConditions(preferredCard?.id ?? answers.card, answers.amount);
   const matches = preferredCard ? candidates.filter(b => eligibleCards.some(c => c.broker === b.slug && pointUnits[c.id] === preferred)) : candidates;
+  const cardPriority = card?.broker === "matsui-sec" ? { ...answers, odd:"no" } : { ...answers, amount:"1000" };
+  const alternatives: {label:string; next:Answers}[] = [
+    { label: card?.broker === "matsui-sec" ? "カードを優先して探す" : "このカードで月1,000円から探す", next: cardPriority },
+    { label: wantOdd ? "1株購入を優先して探す" : "積立額を優先して探す", next: { ...answers, card:"none" } },
+  ];
   return <>
     <h1>{matches.length ? <>条件に合う口座は<em>{matches.length}社</em>です</> : "この組み合わせに合う口座はありません"}</h1>
     <p className="quizLead">掲載5社のうち、このサイトで試算できるカードと口座の組み合わせから、積立額と1株購入の希望に合うものを表示します。</p>
@@ -34,7 +42,12 @@ export default function AccountMatches({answers}: {answers:Answers}) {
       <p className="quizNote" aria-live="polite">{preferred ? preferred+"に対応する候補は"+matches.length+"社です。対象カードの例を下に表示します。" : "ここまでの回答では"+matches.length+"社が同条件です。"}</p>
       {matches.length > 1 && <details><summary>候補から2社を選んで比較する</summary><BrokerPair key={matches.map(b=>b.slug).join(",")} candidates={matches} conditions={input}/></details>}
     </section>}
-    {matches.length === 0 && <section className="resultItem"><h2>どの条件を変えると見つかる？</h2><p>{card?.broker === "matsui-sec" ? "当サイトでこのJCBカードを試算する松井証券では、国内株を新しく1株から買う注文はできません。積立と1株購入の口座を分けるなら「今は投信積立だけ」で確認できます。" : "このカードに対応するマネックス証券のカード積立は、原則1銘柄1,000円からです。月500円で探すなら、カードを「指定せずに探す」に変えてみてください。"}</p></section>}
+    {matches.length === 0 && <section className="resultItem"><h2>どの条件を変えると見つかる？</h2><p>{card?.broker === "matsui-sec" ? "当サイトでこのJCBカードを試算する松井証券では、国内株を新しく1株から買う注文はできません。積立と1株購入の口座を分けるなら「今は投信積立だけ」で確認できます。" : "このカードに対応するマネックス証券のカード積立は、原則1銘柄1,000円からです。月500円で探すなら、カードを「指定せずに探す」に変えてみてください。"}</p>
+      <div className="recoveryLinks">{alternatives.map(({label,next}) => <Link key={label} prefetch={false}
+        href={"/result?"+new URLSearchParams({v:"2",...next})} onClick={()=>{
+          saveConditions(diagnosisConditions(next.card,next.amount));
+          measure("diagnosis_refine", {diagnosis_type:"style", placement:"no_match"});
+        }}>{label} →</Link>)}</div></section>}
     {matches.map(b => {const trialInput = preferred ? {...input, card:eligibleCards.find(c=>c.broker === b.slug && pointUnits[c.id] === preferred)?.id ?? ""} : input; const trial = brokerProjection(b,trialInput);return <section className="resultItem" key={b.slug}><h2>{b.name}</h2>
       <p>{card ? card.name+"で積立できます。" : "対象カードの積立は"+b.minimum.toLocaleString("ja-JP")+"円から。"}{amount !== null && "月"+amount.toLocaleString("ja-JP")+"円は最低積立額を満たします。"}{wantOdd && "国内株の1株取引："+brokerTerms[b.slug].odd+"。"}</p>
       <p><strong>{trial.result ? formatRange(trial.result.annual)+" "+trial.result.unit+"／年" : "積立額が未定のため年間ポイントは未試算"}</strong></p>

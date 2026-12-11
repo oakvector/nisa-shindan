@@ -90,3 +90,6 @@
 .quizCardSelect select {width:100%;min-height:46px;border:1px solid var(--edge);border-radius:10px;background:white;padding:8px;color:var(--ink)}
 
 .resultItem details > summary { cursor: pointer; padding-block: 12px; font-weight: 700; }
+
+.recoveryLinks { display: flex; flex-wrap: wrap; gap: 10px; }
+.recoveryLinks a, .cashQuizLink { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; color: var(--violet); font-weight: 700; text-decoration: underline; }

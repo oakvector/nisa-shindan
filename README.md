@@ -41,4 +41,6 @@ TGの楽天カード（MID 1396・SID 396662・素材444）はカード一覧の
 
 比較開始は各ツールの初回条件操作、条件変更は操作ごと、結果表示は結果が画面内に入ったときに記録します。診断は初回回答と有効な送信で記録します。リンククリックの service_id、placement、program_id（広告のみ）、link_type と page_type で経路を区別できます。Tag Assistantでデバッグ接続し、DebugViewで動作1回につき対応イベント1回であることを確認します。
 
-自然検索セッションを対象に、比較利用率（開始セッション／訪問セッション）、診断完了率（完了／開始）、詳細遷移率、広告クリック率を確認します。発生・承認・承認報酬はA8レポートを同じ対象期間・案件単位で照合。訪問者あたり収益は同期間の承認報酬／訪問者数です。クリックだけで個人単位の成果や検索流入に帰属する報酬を断定できません。
+自然検索では、同じ期間・セッションを対象に、口座選び診断の diagnosis_start → diagnosis_complete → /result の page_view の到達数を比較します。結果画面からの次の行動は service_detail_click、affiliate_click、official_link_click に分けます。0件から選び直した操作は diagnosis_refine（placement=no_match）で記録します。
+
+カード2枚比較は /cards の comparison_start と comparison_result_view、現金積立比較から口座詳細への遷移は service_detail_click（placement=cash_comparison）で確認できます。発生件数・承認件数・承認報酬はA8とTGの対象サイト・案件別レポートを同じ期間で照合します。期間末時点で審査中の件数を区別し、訪問者あたり収益は承認報酬／訪問者数で評価します。

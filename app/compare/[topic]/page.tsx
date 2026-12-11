@@ -40,6 +40,7 @@ export default async function Page({ params }: PageProps<"/compare/[topic]">) {
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ {topic.label}</nav>
     <h1>{topic.title}</h1><p className="intro">{topic.description}</p>
     <TopicNav selected={key}/>
+    {key === "nisa" && <p><Link className="detailsLink" href="/compare/nisa/cash">カードを作らずに積み立てるなら、現金積立5社比較へ →</Link></p>}
     {key === "fx" && <FxComparison/>}
     {key === "nisa" ? <><NisaComparison/><BrokerTable/><BrokerPair/></> : <CompareTool topic={key}/>}
     {key === "nisa" && <section className="reading"><h2>試算の条件を詳しく調べる</h2><div className="readingGrid"><Link href="/articles/sbi-tsumitate-zero">SBI証券でポイントが付かないとき</Link><Link href="/articles/d-card-points">dカードで月5万・7万・10万円のポイントを計算</Link></div></section>}

@@ -70,6 +70,7 @@ export default function QuizWizard({id, initial}: {id: QuizId; initial: Answers}
         {question.id === "card" ? <div className="quizOptions"><label className="quizCardSelect">カード名を選ぶ
           <select value="" onChange={e=>choose(e.target.value)}><option disabled value="">{question.options.find(([key])=>key===answers.card)?.[1] ?? "券種を選択してください"}</option>
             {question.options.filter(([key])=>key!=="none").map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+          <Link className="cashQuizLink" href="/compare/nisa/cash">カードを作らずに積み立てたい →</Link>
           <Choice label="指定せずに探す" disabled={finishing} selected={answers.card==="none"} onChoose={()=>choose("none")}/>
         </div> : <div className="quizOptions">{question.options.map(([key,label]) => <Choice key={key} label={label} disabled={finishing} selected={answers[question.id] === key} onChoose={()=>choose(key)}/>)}</div>}
         <div className="quizControls">{step > 0 ? <button disabled={finishing} type="button" onClick={back}>← 前の質問へ</button> : <Link href="/shindan">← 診断一覧へ</Link>}
