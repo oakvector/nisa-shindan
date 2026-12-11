@@ -35,8 +35,8 @@ body {
 }
 .mast, .foot { background: white; padding-inline: clamp(16px, 4vw, 60px); }
 .mast { border-bottom: 1px solid var(--line); }
-.siteAdNotice { max-width: var(--content); margin: 0 auto; padding-bottom: 8px; font-size: 13px; }
-.siteAdNotice a { text-decoration: underline; }
+.siteAdNotice { max-width: var(--content); margin: 0 auto; padding-bottom: 8px; font-size: 14px; color: var(--ink); }
+.siteAdNotice a { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .mast > div, .foot > div {
   max-width: var(--content);
   margin: auto;
@@ -442,8 +442,6 @@ body {
   vertical-align: middle;
 }
 .offerUnit .creative { display: inline-flex; position: relative; min-width: 0; max-width: 100%; }
-.creative[data-add-pr] > a::before { content: "【PR】"; }
-/* Keep the disclosure in the banner frame without covering the issued artwork. */
 .offerUnit .creative > a:has(img) {
   display: inline-flex;
   flex-direction: column;
@@ -456,18 +454,9 @@ body {
   color: var(--ink);
   text-decoration: none;
 }
-.offerUnit .creative > a:has(img)::before {
-  align-self: stretch;
-  padding: 4px 8px;
-  background: #f0eaf7;
-  color: #473469;
-  font-size: 13px;
-  font-weight: 700;
-}
 .offerUnit[data-service="card-rakuten"] .creative img { display: block; width: 300px; max-width: 100%; height: auto; aspect-ratio: 6 / 5; }
 .creative > img[width="1"][height="1"] { position: absolute; pointer-events: none; }
 a.officialAction { margin-block: 5px; }
-.offerUnit > a.officialAction { margin-block: 0; }
 /* Keep the issued text link and the regular CTA legible under every page's link styles. */
 :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):any-link {
   display: inline-block;

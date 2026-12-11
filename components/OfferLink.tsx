@@ -9,13 +9,15 @@ export default function OfferLink({ slug, placement }: { slug: string; placement
   const offer = useContext(Offers)[slug];
   if (!offer) return null;
   const ad = offer.ad;
-  if (ad?.placements.includes(placement)) {
-    const embeddedPR = ad.html && />\s*【PR】/i.test(ad.html);
-    return <span className="offerUnit" data-service={slug} data-placement={placement} data-program={ad.program} data-kind="affiliate">
-      {ad.html
-        ? <span className="creative" data-add-pr={embeddedPR ? undefined : "true"} dangerouslySetInnerHTML={{ __html: ad.html }} />
-        : <a className="officialAction" href={ad.url} rel="sponsored nofollow">【PR】{offer.name}の条件を確認</a>}
+  const activeAd = ad?.placements.includes(placement) ? ad : undefined;
+  if (activeAd?.html) {
+    return <span className="offerUnit" data-service={slug} data-placement={placement} data-program={activeAd.program} data-kind="affiliate">
+      <span className="creative" dangerouslySetInnerHTML={{ __html: activeAd.html }} />
     </span>;
   }
-  return <a className="officialAction" data-service={slug} data-placement={placement} data-kind="official" href={offer.official}>{offer.name}{slug.startsWith("card-") ? "の入会条件を確認" : "で条件を確認"}（公式）</a>;
+  return <a className="officialAction" data-service={slug} data-placement={placement}
+    data-kind={activeAd ? "affiliate" : "official"} data-program={activeAd?.program}
+    href={activeAd?.url ?? offer.official} rel={activeAd ? "sponsored nofollow" : undefined}>
+    {offer.name}の公式サイトへ
+  </a>;
 }

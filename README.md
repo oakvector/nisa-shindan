@@ -25,7 +25,7 @@ NISAのカード積立、国内株の買付代金、FXの為替差損益を比�
 
 暗号資産比較の掲載箇所は `crypto_comparison` です。Coincheck（`coincheck`）とSBI VCトレード（`sbi-vc`）はA8、GMOコイン（`gmo-coin`）は `ACCESSTRADE_PROGRAM_REVIEWS` で管理します。承認済みの素材を設定する変数は、それぞれ `A8_COINCHECK_HTML`、`A8_SBI_VC_HTML`、`ACCESSTRADE_GMO_COIN_HTML` です。
 
-カード入会リンクは `card_directory` で管理します。例として三井住友カード（NL）のキーは `card-smbc-nl`。A8は `A8_PROGRAM_REVIEWS` と `A8_CARD_SMBC_NL_HTML`、アクセストレードは同形式の `ACCESSTRADE_PROGRAM_REVIEWS` と `ACCESSTRADE_CARD_SMBC_NL_HTML` を使います。提携先がテキストリンクの自由掲載を明示的に許可している場合は、素材HTMLの代わりに審査レコードの `directUrl` へ支給されたHTTPS URLをそのまま指定できます。直接URLにはPR表示と `rel="sponsored nofollow"` が付きます。支給素材の指定がある案件は原文HTMLを使います。未承認・停止・掲載箇所が不一致の場合は公式リンクです。設定後は本番環境で再ビルドしてください。
+カード入会リンクは `card_directory` で管理します。例として三井住友カード（NL）のキーは `card-smbc-nl`。A8は `A8_PROGRAM_REVIEWS` と `A8_CARD_SMBC_NL_HTML`、アクセストレードは同形式の `ACCESSTRADE_PROGRAM_REVIEWS` と `ACCESSTRADE_CARD_SMBC_NL_HTML` を使います。提携先がテキストリンクの自由掲載を明示的に許可している場合は、素材HTMLの代わりに審査レコードの `directUrl` へ支給されたHTTPS URLをそのまま指定できます。広告利用の説明は共通ヘッダーと広告掲載方針にまとめ、直接URLには `rel="sponsored nofollow"` を付けます。支給素材の指定がある案件は原文HTMLを使います。未承認・停止・掲載箇所が不一致の場合は公式リンクです。設定後は本番環境で再ビルドしてください。
 
 TGの楽天カード（MID 1396・SID 396662・素材444）はカード一覧の楽天カード欄に掲載します。掲載を停止するときは `lib/offers.ts` の `rakutenTgReview.enabled` を `false` にして再ビルドします。
 

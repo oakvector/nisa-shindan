@@ -17,7 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <header className="mast"><div><Link className="brand" href="/"><span aria-hidden="true" className="mark"/>{siteName}</Link>
     <MainNav/></div>
     {Object.values(offers).some(offer => offer.ad?.placements.length) &&
-      <p className="siteAdNotice">当サイトはアフィリエイト広告を利用しています。 <Link href="/disclosure">広告掲載方針</Link></p>}
+      <p className="siteAdNotice">当サイトはアフィリエイト広告を利用しています。 <Link href="/disclosure#advertisers">広告掲載先と比較方針</Link></p>}
     </header>
     <OfferProvider value={offers}>{children}</OfferProvider><Measurement/>
     <footer className="foot"><div><Link className="brand" href="/">{siteName}</Link><nav aria-label="関連情報"><Link href="/compare/nisa">口座を比較</Link><Link href="/articles">記事一覧</Link><Link href="/shindan">診断一覧</Link><Link href="/about">サイト概要</Link><Link href="/disclosure">広告と比較の基準</Link><Link href="/privacy">プライバシー</Link></nav></div></footer>

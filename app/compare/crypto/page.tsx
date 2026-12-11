@@ -4,7 +4,6 @@ import GuideBubble from "@/components/GuideBubble";
 import OfferLink from "@/components/OfferLink";
 import TopicNav from "@/components/TopicNav";
 import { cryptoChecked, exchanges } from "@/data/crypto";
-import { getOffers } from "@/lib/offers";
 import { origin, pageMeta } from "@/lib/seo";
 import "./crypto.css";
 
@@ -13,8 +12,6 @@ const path = "/compare/crypto";
 export const metadata = pageMeta(title, "GMOコイン・Coincheck・SBI VCトレードのビットコイン現物を比較。予算別に販売所と取引所の最低注文条件を試算し、日本円の出金手数料も確認できます。", path);
 
 export default function CryptoPage() {
-  const offers = getOffers();
-  const hasAds = exchanges.some(ex => offers[ex.slug]?.ad?.placements.includes("crypto_comparison"));
   const crumb = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[
     {"@type":"ListItem",position:1,name:"ホーム",item:origin+"/"},
     {"@type":"ListItem",position:2,name:"暗号資産の比較",item:origin+path},
@@ -22,7 +19,7 @@ export default function CryptoPage() {
   return <main className="editorial sectionPage cryptoPage">
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ 暗号資産の比較</nav>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(crumb)}}/>
-    <header className="cryptoHero"><p>暗号資産の現物取引{hasAds && " ／ 広告（PR）を含みます"}</p><h1>ビットコインを<br/><em>1,000円分</em>買うなら？</h1>
+    <header className="cryptoHero"><p>暗号資産の現物取引</p><h1>ビットコインを<br/><em>1,000円分</em>買うなら？</h1>
       <p>同じ予算でも、販売所と取引所では注文できる数量が違います。国内3社の最低注文条件と、日本円に戻して出金するときの費用を比べられます。</p>
       <a href="#crypto-budget">予算を選んで比べる ↓</a>
     </header>
