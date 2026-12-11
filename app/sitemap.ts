@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/gmo-fxneo",
     "/services/dmm-fx",
     "/services/fxtf",
+    "/services/jfx",
     "/about",
     "/how-it-works",
     "/privacy",

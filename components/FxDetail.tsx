@@ -5,6 +5,7 @@ import OfferLink from "./OfferLink";
 
 export default function FxDetail({slug}: {slug: keyof typeof fxServices}) {
   const account = fxServices[slug];
+  const checked = "checked" in account ? account.checked : fxChecked;
   return <main className="editorial sectionPage">
     <nav aria-label="パンくず"><Link href="/">ホーム</Link> ／ <Link href="/compare/fx">FX口座</Link> ／ {account.name}</nav>
     <h1>{account.title}</h1><p className="intro">{account.lead}</p>
@@ -18,7 +19,7 @@ export default function FxDetail({slug}: {slug: keyof typeof fxServices}) {
       <p>スワップポイントは支払いになることがあります。相場の急変時は想定した価格で決済できず、預けた証拠金を超える損失が生じるおそれがあります。</p>
       <OfferLink slug={slug} placement="fx_detail"/>
     </section>
-    <section className="reading"><h2>取引条件の出典</h2><p>確認日 <time dateTime={fxChecked}>{fxChecked}</time></p>
+    <section className="reading"><h2>取引条件の出典</h2><p>確認日 <time dateTime={checked}>{checked}</time></p>
       <ul className="sources">{account.sources.map(([name, url]) => <li key={url}><a href={url}>{name} ↗</a></li>)}</ul>
     </section>
   </main>;

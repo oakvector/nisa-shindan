@@ -454,6 +454,7 @@ body {
   white-space: nowrap;
 }
 .offerUnit .creative { display: inline-flex; position: relative; max-width: 100%; }
+.offerUnit[data-service="card-rakuten"] .creative img { display: block; width: 300px; max-width: 100%; height: auto; aspect-ratio: 6 / 5; }
 .creative > img[width="1"][height="1"] { position: absolute; pointer-events: none; }
 a.officialAction { margin-block: 5px; }
 .offerUnit > a.officialAction { margin-block: 0; }

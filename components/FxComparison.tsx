@@ -9,6 +9,7 @@ export default function FxComparison() {
   const rows = [
     { ...gmo, small: "通常の米ドル／円を0.1取引単位", large: "通常の米ドル／円を1取引単位",
       fee: "通常の取引手数料は0円。自動ロスカット・追加証拠金による強制決済は、米ドル／円の場合1万通貨あたり税込500円。", source: gmo.sources[0][1], placement: "comparison_result" },
+    { ...fxServices.jfx, source: fxServices.jfx.sources[0][1], placement: "fx_comparison" },
     { ...dmm, source: dmm.sources[0][1], placement: "fx_comparison" },
   ];
   return <section className="reading" id="fx-accounts">
@@ -20,10 +21,10 @@ export default function FxComparison() {
       <dl><dt>1,000米ドルの注文</dt><dd>{row.small}</dd>
         <dt>1万米ドルの注文</dt><dd>{row.large}</dd>
         <dt>取引にかかる費用</dt><dd>{row.fee}</dd></dl>
-      <p><a href={row.source}>取引ルールの出典 ↗</a></p>
+      <p><a href={row.source}>取引ルールの出典 ↗</a>　<small>確認日 {"checked" in row ? row.checked : fxChecked}</small></p>
       <div className="resultLinks"><Link href={"/services/"+row.slug}>口座の詳細 →</Link>
         <OfferLink slug={row.slug} placement={row.placement}/></div>
     </article>)}</div>
-    <p className="note">確認日 <time dateTime={fxChecked}>{fxChecked}</time>。各社でスプレッドやスワップポイントが異なるため、同じ数量でも最終的な損益は変わります。</p>
+    <p className="note">各社でスプレッドやスワップポイントが異なるため、同じ数量でも最終的な損益は変わります。</p>
   </section>;
 }

@@ -39,7 +39,7 @@ export default function AccountDetail({ id }: { id: AccountKey }) {
 
     {broker && <section className="quickFacts" aria-label="クレカ積立の早見表">
       <div><h2>毎月の積立額</h2><p>{broker.minimum === 1000 ? "原則" : ""}{broker.minimum.toLocaleString("ja-JP")}円〜10万円</p></div>
-      <div><h2>対象カードの例</h2><p>{supported.map(c => c.name).join("、")}</p><Link href={"/cards#" + broker.slug}>カードの年会費を見る →</Link></div>
+      <div><h2>対象カードの例</h2><p>{supported.map(c => c.name).join("、")}</p><Link href={id === "rakuten" ? "/cards#card-rakuten" : "/cards#" + broker.slug}>{id === "rakuten" ? "楽天カードの年会費と入会条件を見る →" : "カードの年会費を見る →"}</Link></div>
     </section>}
     <GuideBubble question={accountQuestions[id]}>{account.guide}</GuideBubble>
     {broker && <><section className="reading"><h2>相性がよい条件と注意点</h2><p>{broker.highlight}</p><p>{brokerTerms[broker.slug].odd}。{brokerTerms[broker.slug].cost}。<a href={brokerTerms[broker.slug].url}>国内株の公式条件</a></p><Link href="/compare/nisa#broker-pair">同じ条件でほかの口座と比較する →</Link></section><NisaComparison slug={broker.slug}/></>}

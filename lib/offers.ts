@@ -28,7 +28,21 @@ const matsuiReview: Review = {
 const matsuiCreative = `<a href="https://px.a8.net/svt/ejp?a8mat=4BIML4+E97O8I+3XCC+5YRHE" rel="nofollow">◆松井証券◆</a>
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIML4+E97O8I+3XCC+5YRHE" alt="">`;
 
+const rakutenTgProgram = "1396";
+const rakutenTgReview: Review = {
+  status: "approved", enabled: false, programId: rakutenTgProgram, placements: ["card_directory"], checked: "2026-12-11",
+};
+// TG素材444（非還元サイト用）。SID 396662のドメイン変更承認後に有効化する。
+const rakutenTgCreative = `<!-- TG-Affiliate Banner Space -->
+<a href="https://ad2.trafficgate.net/t/r/444/1396/317407_396662" target="_blank" rel="nofollow">
+  <img src="https://srv2.trafficgate.net/t/b/444/1396/317407_396662" />
+</a>
+<!-- /TG-Affiliate Banner Space -->`;
+
 const fxAds = {
+  jfx: { programId: "s00000010019001", placements: ["fx_comparison", "fx_detail"],
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BINDF+7YDIR6+25B2+5YRHE" rel="nofollow">MATRIX TRADER</a>
+<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BINDF+7YDIR6+25B2+5YRHE" alt="">` },
   "dmm-fx": { programId: "s00000008903001", placements: ["fx_comparison", "fx_detail"],
     html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BINDF+76E5BM+1WP2+69WPU" rel="nofollow">【PR】【DMM FX】について詳しくはこちら</a>
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BINDF+76E5BM+1WP2+69WPU" alt="">` },
@@ -47,7 +61,7 @@ function readReviews(raw?: string, defaults: Record<string, Review> = {}): Recor
 
 export function getOffers(): Record<string, PublicOffer> {
   const fxReviews = Object.fromEntries(Object.entries(fxAds).map(([slug, ad]) =>
-    [slug, { status: "approved", enabled: true, programId: ad.programId, placements: ad.placements, checked: fxChecked }]));
+    [slug, { status: "approved", enabled: true, programId: ad.programId, placements: ad.placements, checked: slug === "jfx" ? fxServices.jfx.checked : fxChecked }]));
   const a8 = readReviews(process.env.A8_PROGRAM_REVIEWS, { matsui: matsuiReview, ...fxReviews });
   const accessTrade = readReviews(process.env.ACCESSTRADE_PROGRAM_REVIEWS);
   const entries: {account: {slug: string; name: string; official: string}; review?: Review; html?: string}[] = Object.entries(accounts).map(([key, account]) => ({
@@ -62,6 +76,10 @@ export function getOffers(): Record<string, PublicOffer> {
   }
   for (const card of cards) {
     const slug = "card-" + card.id;
+    if (card.id === "rakuten" && a8[slug]?.status !== "approved" && accessTrade[slug]?.status !== "approved") {
+      entries.push({ account: { slug, name: card.name, official: card.official }, review: rakutenTgReview, html: rakutenTgCreative });
+      continue;
+    }
     const useAt = a8[slug]?.status !== "approved" && accessTrade[slug]?.status === "approved";
     const prefix = useAt ? "ACCESSTRADE" : "A8";
     entries.push({account:{slug, name:card.name, official:card.official}, review:(useAt ? accessTrade : a8)[slug],
