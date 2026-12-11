@@ -30,9 +30,9 @@ const matsuiCreative = `<a href="https://px.a8.net/svt/ejp?a8mat=4BIML4+E97O8I+3
 
 const rakutenTgProgram = "1396";
 const rakutenTgReview: Review = {
-  status: "approved", enabled: false, programId: rakutenTgProgram, placements: ["card_directory"], checked: "2026-12-11",
+  status: "approved", enabled: true, programId: rakutenTgProgram, placements: ["card_directory"], checked: "2026-12-11",
 };
-// TG素材444（非還元サイト用）。SID 396662のドメイン変更承認後に有効化する。
+// TG素材444（非還元サイト用）。SID 396662向けの発行素材を使用する。
 const rakutenTgCreative = `<!-- TG-Affiliate Banner Space -->
 <a href="https://ad2.trafficgate.net/t/r/444/1396/317407_396662" target="_blank" rel="nofollow">
   <img src="https://srv2.trafficgate.net/t/b/444/1396/317407_396662" />
