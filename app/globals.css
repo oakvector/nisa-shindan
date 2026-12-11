@@ -436,37 +436,47 @@ body {
 .diagnosisIntro a,.workbench a:not(.officialAction):not(.detailsLink),.reading td a,.home>.note a,.serviceLinks a {color:var(--violet);text-decoration:underline;text-underline-offset:3px}
 .offerUnit {
   display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 7px;
   max-width: 100%;
+  min-width: 0;
   margin-block: 5px;
   vertical-align: middle;
 }
-.offerUnit > .offerDisclosure {
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #f0eaf7;
-  color: #574364;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.5;
-  white-space: nowrap;
+.offerUnit .creative { display: inline-flex; position: relative; min-width: 0; max-width: 100%; }
+.creative[data-add-pr] > a::before { content: "【PR】"; }
+/* Keep the disclosure in the banner frame without covering the issued artwork. */
+.offerUnit .creative > a:has(img) {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--ink);
+  text-decoration: none;
 }
-.offerUnit .creative { display: inline-flex; position: relative; max-width: 100%; }
+.offerUnit .creative > a:has(img)::before {
+  align-self: stretch;
+  padding: 4px 8px;
+  background: #f0eaf7;
+  color: #473469;
+  font-size: 13px;
+  font-weight: 700;
+}
 .offerUnit[data-service="card-rakuten"] .creative img { display: block; width: 300px; max-width: 100%; height: auto; aspect-ratio: 6 / 5; }
 .creative > img[width="1"][height="1"] { position: absolute; pointer-events: none; }
 a.officialAction { margin-block: 5px; }
 .offerUnit > a.officialAction { margin-block: 0; }
 /* Keep the issued text link and the regular CTA legible under every page's link styles. */
 :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):any-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
   min-height: 44px;
   max-width: 100%;
-  padding: 10px 15px;
+  padding: 11px 32px 11px 15px;
+  overflow-wrap: anywhere;
   border-radius: 13px;
   background: #59418a;
   color: #fff;
@@ -480,10 +490,12 @@ a.officialAction { margin-block: 5px; }
   content: "";
   width: 7px;
   height: 7px;
-  flex: none;
+  position: absolute;
+  right: 14px;
+  top: 50%;
   border: solid currentColor;
   border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
 }
 @media (hover: hover) {
   :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):hover { background: #483372; }
