@@ -29,7 +29,24 @@ function sectionFor(path: string) {
 export default function MainNav() {
   const path = usePathname();
   const section = sectionFor(path);
-  return <nav aria-label="主要メニュー">{items.map(({ href, label }) =>
-    <Link key={href} href={href} aria-current={href === section ? (path === href ? "page" : "location") : undefined}>{label}</Link>
-  )}</nav>;
+  const secondary = items.slice(4);
+  const currentSecondary = secondary.find(item => item.href === section);
+  const renderLink = ({ href, label }: (typeof items)[number]) =>
+    <Link key={href} href={href} aria-current={href === section ? (path === href ? "page" : "location") : undefined}>{label}</Link>;
+
+  return <nav className="mainNav" aria-label="主要メニュー">
+    {items.slice(0, 4).map(renderLink)}
+    <div className="desktopSections">{secondary.map(renderLink)}</div>
+    <details key={path} className="mobileSections" onKeyDown={event => {
+      if (event.key === "Escape" && event.currentTarget.open) {
+        event.currentTarget.open = false;
+        event.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary data-current={currentSecondary ? "true" : undefined}>
+        {currentSecondary ? <>{currentSecondary.label}<span className="sr-only">のメニュー</span></> : "メニュー"}
+      </summary>
+      <div className="sectionLinks">{secondary.map(renderLink)}</div>
+    </details>
+  </nav>;
 }
