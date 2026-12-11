@@ -5,7 +5,7 @@ export type PublicOffer = { name: string; official: string; ad?: { html?: string
 const Offers = createContext<Record<string, PublicOffer>>({});
 export const OfferProvider = Offers.Provider;
 
-export default function OfferLink({ slug, placement }: { slug: string; placement: string }) {
+export default function OfferLink({ slug, placement, showName = false }: { slug: string; placement: string; showName?: boolean }) {
   const offer = useContext(Offers)[slug];
   if (!offer) return null;
   const ad = offer.ad;
@@ -15,9 +15,10 @@ export default function OfferLink({ slug, placement }: { slug: string; placement
       <span className="creative" dangerouslySetInnerHTML={{ __html: activeAd.html }} />
     </span>;
   }
-  return <a className="officialAction" data-service={slug} data-placement={placement}
+  const label = offer.name + "の公式サイトへ";
+  return <a className="officialAction" aria-label={label} data-service={slug} data-placement={placement}
     data-kind={activeAd ? "affiliate" : "official"} data-program={activeAd?.program}
     href={activeAd?.url ?? offer.official} rel={activeAd ? "sponsored nofollow" : undefined}>
-    {offer.name}の公式サイトへ
+    {showName ? label : "公式サイトへ"}
   </a>;
 }

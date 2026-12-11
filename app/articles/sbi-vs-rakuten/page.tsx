@@ -265,7 +265,7 @@ export default function SbiVsRakutenPage() {
 <RelatedArticles heading="比較している2社をもっと知る" articles={relatedArticles} />
 
       <section className="editorial reading"><h2>手持ちのカードで比較する</h2><p>毎月の積立額と対象カードで候補を確認できます。</p><Link href="/compare/nisa">NISAのカード積立を比較する →</Link></section>
-    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="sbi-sec" placement="article"/> <OfferLink slug="rakuten-sec" placement="article"/> </section>
+    <section className="editorial serviceLinks"><h2>公式の取引条件</h2><OfferLink slug="sbi-sec" placement="article" showName/> <OfferLink slug="rakuten-sec" placement="article" showName/> </section>
     </main>
   );
 }

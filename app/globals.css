@@ -457,6 +457,8 @@ body {
 .offerUnit[data-service="card-rakuten"] .creative img { display: block; width: 300px; max-width: 100%; height: auto; aspect-ratio: 6 / 5; }
 .creative > img[width="1"][height="1"] { position: absolute; pointer-events: none; }
 a.officialAction { margin-block: 5px; }
+.offerUnit:has(.creative > a:not(:has(img))), a.officialAction { width: min(100%, 18rem); }
+.offerUnit .creative:has(> a:not(:has(img))), .offerUnit .creative > a:not(:has(img)) { width: 100%; }
 /* Keep the issued text link and the regular CTA legible under every page's link styles. */
 :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):any-link {
   display: inline-block;
@@ -464,14 +466,15 @@ a.officialAction { margin-block: 5px; }
   box-sizing: border-box;
   min-height: 44px;
   max-width: 100%;
-  padding: 11px 32px 11px 15px;
-  overflow-wrap: anywhere;
+  padding: 0 24px 0 10px;
+  text-align: center;
+  line-height: 44px;
+  white-space: nowrap;
   border-radius: 13px;
   background: #59418a;
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.45;
   text-decoration: none;
   vertical-align: middle;
 }
@@ -480,7 +483,7 @@ a.officialAction { margin-block: 5px; }
   width: 7px;
   height: 7px;
   position: absolute;
-  right: 14px;
+  right: 10px;
   top: 50%;
   border: solid currentColor;
   border-width: 2px 2px 0 0;
@@ -492,8 +495,13 @@ a.officialAction { margin-block: 5px; }
 :is(a.officialAction, .offerUnit .creative > a:not(:has(img))):active { background: #382756; }
 .fiveTable td[data-placement="comparison_table"] > a:first-child { display: block; width: fit-content; }
 .fiveTable {width:100%;border-collapse:collapse;text-align:left;line-height:1.65}
-.fxAccountGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 14px; margin-block: 16px; }
+.fxAccountGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 14px; margin-block: 16px; }
 .fxAccountGrid article { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #faf7ff; }
+.fxAccountGrid .resultLinks { display: grid; justify-items: start; gap: 4px; }
+@media (max-width: 420px) {
+  #fx-accounts { padding-inline: 8px; }
+  .fxAccountGrid article { padding-inline: 9px; }
+}
 .fxAccountGrid h3 { margin: 0; }
 .fxAccountGrid dt { margin-top: 12px; font-size: .88rem; color: var(--muted); }
 .fxAccountGrid dd { margin: 3px 0; font-weight: 600; }
