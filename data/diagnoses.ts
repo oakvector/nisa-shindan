@@ -1,4 +1,6 @@
 import { cards } from "./cards";
+import { monthlyCap } from "../lib/rewards";
+import { parseYen } from "../lib/yenInput";
 
 export type QuizId = "style" | "failure-safe" | "continue-style" | "one-share";
 export type Answers = Record<string, string>;
@@ -6,7 +8,12 @@ type Option = readonly [string, string];
 export type Question = { id: string; title: string; help: string; options: readonly Option[] };
 type Quiz = { title: string; teaser: string; description: string; icon: string; questions: readonly Question[] };
 
-const amount: Question = { id: "amount", title: "月いくら積み立てて試してみる？", help: "あとで変更できます。予定に近い金額を選んでね。", options: [["500","月500円"],["1000","月1,000円"],["10000","月1万円"],["unsure","まだ決めていない"]] };
+const amount: Question = {
+  id: "amount", title: "月いくら積み立てて試してみる？",
+  help: "金額を選ぶか、自分の予定額を入力してね。",
+  options: [["500","月500円"],["1000","月1,000円"],["5000","月5,000円"],["10000","月1万円"],
+    ["30000","月3万円"],["50000","月5万円"],[String(monthlyCap),"月10万円"],["unsure","まだ決めていない"]],
+};
 const card: Question = { id: "card", title: "積立に使いたいカードは？", help: "手元のカードと同じ名前を選んでね。", options: [...cards.map(c => [c.id, c.name] as const), ["none","指定せずに探す"]] };
 
 export const quizzes: Record<QuizId, Quiz> = {
@@ -37,7 +44,10 @@ export function cleanAnswers(id: QuizId, raw: Record<string, unknown>) {
   const answers: Answers = {};
   for (const q of quizzes[id].questions) {
     const v = raw[q.id];
-    if (typeof v === "string" && q.options.some(([key]) => key === v)) answers[q.id] = v;
+    if (q.id === "amount" && v !== "unsure") {
+      const yen = parseYen(v, 100, monthlyCap);
+      if (yen !== null) answers[q.id] = String(yen);
+    } else if (typeof v === "string" && q.options.some(([key]) => key === v)) answers[q.id] = v;
   }
   return answers;
 }

@@ -34,16 +34,26 @@ export default function QuizResult({id, raw}: {id:QuizId, raw:Record<string,unkn
   const answers = cleanAnswers(id,raw);
   if (Object.keys(answers).length !== quiz.questions.length) redirect(quizPath(id));
   const checks = id === "style" ? null : actionList(id,answers);
+  const recap = <nav className="answerEdits" aria-label="回答を個別に変更">
+    {quiz.questions.map(q => {
+      const label = q.id === "amount" && answers.amount !== "unsure"
+        ? "月"+Number(answers.amount).toLocaleString("ja-JP")+"円"
+        : q.options.find(([key]) => key === answers[q.id])?.[1];
+      const query = new URLSearchParams({...answers, edit:"1", question:q.id});
+      return <Link key={q.id} href={quizPath(id)+"?"+query} aria-label={q.title+" "+label+"を変更"}>
+        {label}<small>変更</small>
+      </Link>;
+    })}
+  </nav>;
   return <main className={"quizShell quizResult theme-"+id}>
     <nav className="quizCrumb" aria-label="パンくず"><Link href="/shindan">診断一覧</Link> ／ 診断結果</nav>
     <article className="quizResultPanel"><p className="quizKicker">{quiz.icon} {quiz.title}の結果</p>
-    {checks ? <><h1>{checks.title}</h1><ol className="quizChecks">{checks.items.map(([title,body])=><li key={title}><h2>{title}</h2><p>{body}</p></li>)}</ol>
+    {checks ? <><h1>{checks.title}</h1>{recap}<ol className="quizChecks">{checks.items.map(([title,body])=><li key={title}><h2>{title}</h2><p>{body}</p></li>)}</ol>
       {id === "continue-style" ? <ComparisonLink className="quizPrimary" input={{amount:answers.amount === "unsure" ? "" : answers.amount}}>{checks.link} →</ComparisonLink> : <Link className="quizPrimary" href={checks.href}>{checks.link} →</Link>}
       {id === "failure-safe" && <p className="quizSource"><a href="https://www.fsa.go.jp/policy/nisa2/question/index.html">NISA口座のルールを金融庁のQ&amp;Aで確認 ↗</a></p>}
       {id === "one-share" && <p className="quizSource"><a href={brokerTerms[answers.timing === "now" ? "rakuten-sec" : "musmart-sec"].url}>注文方法・費用を証券会社の公式情報で確認 ↗</a></p>}
-    </> : <AccountMatches key={[answers.card,answers.amount,answers.odd].join("-")} answers={answers}/>}
-    <aside className="quizRecap"><h2>選んだ回答</h2><ul>{quiz.questions.map(q=><li key={q.id}>{q.options.find(([key])=>key===answers[q.id])?.[1]}</li>)}</ul>
-      <Link href={quizPath(id)+"?"+new URLSearchParams({edit:"1",...answers})}>← 回答を見直す</Link></aside>
+    </> : <AccountMatches key={[answers.card,answers.amount,answers.odd].join("-")} answers={answers}>{recap}</AccountMatches>}
+
     <Link className="quizEnd" href="/shindan">ほかの診断を見る →</Link></article>
   </main>;
 }

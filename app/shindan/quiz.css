@@ -93,3 +93,16 @@
 
 .recoveryLinks { display: flex; flex-wrap: wrap; gap: 10px; }
 .recoveryLinks a, .cashQuizLink { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; color: var(--violet); font-weight: 700; text-decoration: underline; }
+.quizAmounts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.quizAmounts button { justify-content: center; min-height: 44px; padding: 8px 4px; }
+.quizAmounts button b { display: none; }
+.quizCustomAmount { margin-top: 16px; }
+.quizCustomAmount label { font-weight: 700; }
+.quizCustomAmount > div { display: flex; gap: 8px; margin-top: 4px; }
+.quizCustomAmount input { width: 12rem; min-width: 0; padding-inline: 12px; border: 1px solid var(--edge); border-radius: 10px; }
+.quizCustomAmount button { flex: none; cursor: pointer; }
+.quizCustomAmount small { color: var(--muted); }
+.answerEdits { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.answerEdits a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--edge); border-radius: 12px; background: var(--wash); color: var(--accent); font-weight: 700; text-decoration: none; }
+.answerEdits small { font-weight: 500; text-decoration: underline; }
+@media(max-width:650px){ .quizResultPanel { overflow: clip; } }
